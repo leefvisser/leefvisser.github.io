@@ -302,8 +302,7 @@ function sayHi() {
   if (dock) dock.appendChild(tag);
   $$('[data-sayhi]').forEach((b) => b.addEventListener('click', () => {
     copyText(EMAIL);
-    // open the mail app too; the copy stays as a fallback for people without one
-    setTimeout(() => { window.location.href = 'mailto:' + EMAIL; }, 150);
+    // just copy, no surprise mail app (on any device)
     const toast = $('.toast');
     toast.classList.add('on');
     tag.classList.add('on');
