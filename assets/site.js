@@ -411,7 +411,7 @@ function transitions() {
       c.style.transform = 'translate(-50%, -50%)';
     }, home ? 40 : 20);
     try { sessionStorage.setItem('arrive', JSON.stringify({ to, at: Date.now() })); } catch (err) {}
-    setTimeout(() => { location.href = href; }, home ? 280 : 220);
+    setTimeout(() => { location.href = cleanUrl(href); }, home ? 280 : 220);
   });
   // back button: the browser may show this page from memory, so tidy up the leaving state
   window.addEventListener('pageshow', (e) => {
@@ -1318,7 +1318,19 @@ function piano() {
   document.addEventListener('keyup', (e) => { const i = LETTERS.indexOf(e.key.toLowerCase()); if (i >= 0) up(i); });
 }
 
+// online: no "index.html" or ".html" in the address bar (leefvisser.com/ and /about).
+// Locally (file://) the plain .html links keep working.
+const WEB = /^https?:$/.test(location.protocol);
+const cleanUrl = (h) => (WEB ? h.replace(/^index\.html/, '/').replace(/^about\.html/, '/about') : h);
+function tidyAddress() {
+  if (!WEB) return;
+  const p = location.pathname.replace(/\/index\.html$/, '/').replace(/\/about\.html$/, '/about');
+  if (p === location.pathname) return;
+  try { history.replaceState(history.state, '', p + location.search + location.hash); } catch (e) {}
+}
+
 document.addEventListener('DOMContentLoaded', () => {
+  tidyAddress();
   snapshot();
   setLang(startLang());
   applyText();
