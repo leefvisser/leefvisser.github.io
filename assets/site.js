@@ -176,7 +176,7 @@ function setLang(l) {
   // links between pages carry the choice too (handy when localStorage is off)
   $$('a[href]').forEach((a) => {
     const h = a.getAttribute('href');
-    if (!/^[\w-]+\.html(\?lang=\w+)?$/.test(h)) return;
+    if (!pageOf(h)) return;
     a.setAttribute('href', h.split('?')[0] + (l === 'nl' ? '?lang=nl' : ''));
   });
   const url = new URL(location.href);
@@ -394,11 +394,10 @@ function transitions() {
     const a = e.target.closest('a[href]');
     if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.target === '_blank') return;
     const href = a.getAttribute('href');
-    const m = /^(index|about)\.html(\?.*)?$/.exec(href);
-    if (!m || a.getAttribute('aria-current') === 'page') return;
+    const to = pageOf(href);
+    if (!to || a.getAttribute('aria-current') === 'page') return;
     if (document.body.classList.contains('leaving')) { e.preventDefault(); return; }
     e.preventDefault();
-    const to = m[1] === 'index' ? 'home' : 'about';
     document.body.classList.add('leaving');
     const home = document.body.classList.contains('home') && isDesktop();
     if (home && tableGather) tableGather();
@@ -411,7 +410,7 @@ function transitions() {
       c.style.transform = 'translate(-50%, -50%)';
     }, home ? 40 : 20);
     try { sessionStorage.setItem('arrive', JSON.stringify({ to, at: Date.now() })); } catch (err) {}
-    setTimeout(() => { location.href = cleanUrl(href); }, home ? 280 : 220);
+    setTimeout(() => { location.href = href; }, home ? 280 : 220);
   });
   // back button: the browser may show this page from memory, so tidy up the leaving state
   window.addEventListener('pageshow', (e) => {
@@ -1323,10 +1322,25 @@ function piano() {
   document.addEventListener('keyup', (e) => { const i = LETTERS.indexOf(e.key.toLowerCase()); if (i >= 0) up(i); });
 }
 
-// online: no "index.html" or ".html" in the address bar (leefvisser.com/ and /about).
-// Locally (file://) the plain .html links keep working.
-const WEB = /^https?:$/.test(location.protocol);
-const cleanUrl = (h) => (WEB ? h.replace(/^index\.html/, '/').replace(/^about\.html/, '/about') : h);
+// online: no "index.html" or ".html" anywhere (leefvisser.com/ and leefvisser.com/about).
+// The HTML links are already clean (/ and /about). Locally (file:// or python http.server)
+// those don't work, so there localLinks() turns them back into index.html and about.html.
+const WEB = /^https?:$/.test(location.protocol) && !/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+// which page a link goes to: 'home', 'about' or null (works for both link styles)
+function pageOf(h) {
+  const p = (h || '').split(/[?#]/)[0];
+  if (p === '/' || p === 'index.html' || p === './') return 'home';
+  if (p === '/about' || p === 'about.html') return 'about';
+  return null;
+}
+function localLinks() {
+  if (WEB) return;
+  $$('a[href]').forEach((a) => {
+    const h = a.getAttribute('href');
+    const to = pageOf(h);
+    if (to) a.setAttribute('href', (to === 'home' ? 'index.html' : 'about.html') + h.replace(/^[^?#]*/, ''));
+  });
+}
 function tidyAddress() {
   if (!WEB) return;
   const p = location.pathname.replace(/\/index\.html$/, '/').replace(/\/about\.html$/, '/about');
@@ -1336,6 +1350,7 @@ function tidyAddress() {
 
 document.addEventListener('DOMContentLoaded', () => {
   tidyAddress();
+  localLinks();
   snapshot();
   setLang(startLang());
   applyText();
