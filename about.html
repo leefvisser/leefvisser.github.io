@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-i18n="title.about">About, Levi Visser</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=EB+Garamond:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="top">
+  <a href="index.html" class="nm"><b>Levi Visser</b><span class="nick" data-i18n="nick">or just Leef</span></a>
+  <div class="tools">
+    <span class="socials"></span>
+    <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="nl" aria-pressed="false">NL</button></div>
+    <span class="clock"></span>
+  </div>
+</header>
+
+<main class="about">
+  <section class="hero">
+    <div class="fade" style="animation-delay:.25s">
+      <!-- Zet je foto in 05 Assets en vervang "Photo of me" door: <img src="../05 Assets/jouw-foto.jpg" alt="Levi"> -->
+      <div class="photo">
+        <div class="pic"><img src="assets/levi.jpg" alt="Levi in a denim jacket" data-i18n-attr="alt:photo.alt" width="1173" height="1341"></div>
+        <svg class="nametag" role="img" aria-label="Name tag: Hello, my name is Leef" viewBox="-10 -10 220 160"><rect x="8" y="8" width="184" height="124" rx="14" fill="#FF5A1F" stroke="#fff" stroke-width="6"/><text x="100" y="40" text-anchor="middle" font-family="'Inter Tight',sans-serif" font-weight="700" font-size="26" fill="#fff" letter-spacing="1">HELLO</text><text x="100" y="56" text-anchor="middle" font-family="'Inter Tight',sans-serif" font-weight="500" font-size="12" fill="#fff">my name is</text><rect x="20" y="64" width="160" height="56" rx="4" fill="#fff"/><text x="100" y="105" text-anchor="middle" font-family="'EB Garamond',Georgia,serif" font-style="italic" font-size="44" fill="#17130F">Leef</text></svg>
+      </div>
+    </div>
+    <div>
+      <h1 class="fade" style="animation-delay:.05s" data-i18n="about.h1" data-i18n-html>Hi, I'm Levi.<br><span>Or just <span class="serif-i">Leef</span>.</span></h1>
+      <p class="lede fade" style="animation-delay:.15s" data-i18n="about.lede">By day I'm a product designer at Funda, and I like it there. Outside of work I design websites for people I like, write short things on Instagram, and build way too many systems for my own side projects.</p>
+      <div class="facts fade" style="animation-delay:.25s">
+        <div class="fact"><span class="mk">1</span><span data-i18n="fact.1">I'm mostly 0 or 100. Either something does nothing for me, or I dive in completely. Before I write a single word, I've built the whole system.</span></div>
+        <div class="fact"><span class="mk">2</span><span data-i18n="fact.2">I started out in graphic design and slowly found my way to product design. Turns out I like it when things don't just look good, but actually work.</span></div>
+        <div class="fact"><span class="mk">3</span><span data-i18n="fact.3">I've played piano since I was a teenager. And I'll never say no to a good musical.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="route-head fade" style="animation-delay:.3s"><h2 data-i18n="route.h">How I got here</h2><span data-i18n="route.sub">print → digital → systems → product · 9 years</span></div>
+  <section class="route">
+    <div class="fade" style="animation-delay:.35s"><div class="step"><div class="st-meta"><div class="y"><span data-i18n="step.2017">2017 · print</span></div><div><b>LT Media</b><small>graphic designer</small></div></div><div class="st-more"><p data-i18n="step.2017.p">Started as an intern, stayed as a designer. Trade magazines in print and online, so I learned grids, deadlines and that typos are forever.</p><ul class="st-tags"><li>Eyeline</li><li>Jeweline</li><li>Trendline</li></ul></div></div></div>
+    <div class="fade" style="animation-delay:.42s"><div class="step"><div class="st-meta"><div class="y"><span data-i18n="step.2019">2019 · digital</span></div><div><b>Resoluut</b><small>visual designer</small></div></div><div class="st-more"><p data-i18n="step.2019.p">My first agency job. Lots of clients, lots of screens, and the moment I realised I liked building the system more than the single page.</p><ul class="st-tags"><li>Campercontact</li><li>ING</li><li>Jacobs Douwe Egberts</li></ul></div></div></div>
+    <div class="fade" style="animation-delay:.49s"><div class="step"><div class="st-meta"><div class="y"><span data-i18n="step.2021">2021 · systems</span></div><div><b>DEPT®</b><small>design system designer</small></div></div><div class="st-more"><p data-i18n="step.2021.p">Design systems for big brands. 30+ components for Maandag, documented in Zeroheight, and somewhere along the way Funda was one of the clients.</p><ul class="st-tags"><li>Maandag</li><li>Bugaboo</li><li>Oxxio</li><li>Bol</li><li>Inter Milan</li><li>Funda</li></ul></div></div></div>
+    <div class="fade" style="animation-delay:.56s"><div class="step"><div class="st-meta"><div class="y"><span data-i18n="step.2024">2024 · product</span></div><div><b>Funda</b><small>product designer · design ops</small></div></div><div class="st-more"><p data-i18n="step.2024.p">From client to in-house. Now I design for Team Insights, and I can't stop fiddling with how we work as a design team.</p></div></div></div>
+  </section>
+
+  <section class="cta">
+    <p data-i18n="cta">Want to grab a coffee, or make something together?</p>
+    <span style="display:inline-flex;align-items:center"><button class="hi" data-sayhi data-hilabel></button></span>
+  </section>
+</main>
+
+<div class="bar fade" style="animation-delay:.3s">
+  <span class="side" data-i18n="byday">By day: product designer at Funda</span>
+  <nav aria-label="Main" data-i18n-attr="aria-label:nav">
+  <div class="dock">
+    <a href="index.html" class="navlink" data-i18n="nav.home">Home</a>
+    <a href="about.html" class="navlink" aria-current="page" data-i18n="nav.about">About</a>
+    <button class="navlink" data-sayhi data-i18n="nav.hi">Say hi</button>
+    <span class="toast" role="status" data-i18n="copied">copied. coffee?</span>
+  </div>
+  </nav>
+  <span class="side end">2027</span>
+</div>
+
+<script src="assets/site.js"></script>
+</body>
+</html>

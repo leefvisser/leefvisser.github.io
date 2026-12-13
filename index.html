@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-i18n="title.home">Levi Visser, sketchbook 2027</title>
+<meta name="description" data-i18n-attr="content:desc" content="Levi Visser, product designer at Funda. Half ideas that got out of hand: websites for friends, writing I can't say out loud, and more things I'm actually proud of than I'd admit.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=EB+Garamond:ital@0;1&family=DM+Sans:wght@400;500&family=Figtree:wght@400;600&family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="home">
+
+<header class="top fade">
+  <span class="nm"><b>Levi Visser</b><span class="nick" data-i18n="nick">or just Leef</span></span>
+  <div class="tools">
+    <span class="socials"></span>
+    <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="nl" aria-pressed="false">NL</button></div>
+    <button class="tool" data-tidy>Tidy up</button>
+    <span class="clock"></span>
+  </div>
+</header>
+
+<main>
+  <!-- desktop: everything on the table -->
+  <div class="stage-wrap">
+    <div class="stage">
+      <div class="intro">
+        <p class="small" data-i18n="intro.small" data-words data-start="0" data-step="6" data-lines="I'm Levi, a product designer at Funda. At work I design for other people,|here I mostly mess around. This is my sketchbook:"></p>
+        <h1 class="big" data-i18n="intro.big" data-words data-select=".7s" data-start="80" data-step="12" data-lines="half ideas that got out of hand,|and more things I'm *actually*|proud of than I'd admit."></h1>
+      </div>
+      <div class="sticker-pos"><button class="sticker" aria-live="polite"></button></div>
+    </div>
+  </div>
+
+  <!-- mobile: a stack to swipe through -->
+  <section class="m-home" aria-label="Sketchbook" data-i18n-attr="aria-label:sketchbook">
+    <div class="m-intro">
+      <p class="small" data-i18n="intro.small" data-words data-start="0" data-step="6">I'm Levi, a product designer at Funda. At work I design for other people, here I mostly mess around. This is my sketchbook:</p><p class="big" data-i18n="intro.big" data-words data-select=".7s" data-start="80" data-step="12">half ideas that got out of hand, and more things I'm *actually* proud of than I'd admit.</p>
+    </div>
+    <div class="deck"></div>
+    <div class="pager fade" style="animation-delay:.5s"><span class="pos"></span><span data-i18n="swipe">swipe →</span></div>
+  </section>
+</main>
+
+<div class="bar fade" style="animation-delay:.6s">
+  <span class="side" data-i18n="byday">By day: product designer at Funda</span>
+  <nav aria-label="Main" data-i18n-attr="aria-label:nav">
+  <div class="dock">
+    <a href="index.html" class="navlink" aria-current="page" data-i18n="nav.home">Home</a>
+    <a href="about.html" class="navlink" data-i18n="nav.about">About</a>
+    <button class="navlink" data-sayhi data-i18n="nav.hi">Say hi</button>
+    <span class="toast" role="status" data-i18n="copied">copied. coffee?</span>
+  </div>
+  </nav>
+  <span class="side end" data-i18n="drag">Drag the cards around. I'll tidy up later (I won't)</span>
+</div>
+
+<script src="assets/site.js"></script>
+</body>
+</html>
