@@ -1,6 +1,6 @@
 // Levi Visser, things I make 2027. Plain JavaScript, no build step.
 
-const EMAIL = 'hello@[domain]'; // TODO: echte mailadres zodra het domein er is
+const EMAIL = 'hello@leefvisser.com';
 
 // socials, rechtsboven in de header. Vervang '#' door je echte links; een nieuwe erbij = een regel erbij (plus een icoon in ICONS).
 const SOCIALS = [
@@ -302,6 +302,8 @@ function sayHi() {
   if (dock) dock.appendChild(tag);
   $$('[data-sayhi]').forEach((b) => b.addEventListener('click', () => {
     copyText(EMAIL);
+    // open the mail app too; the copy stays as a fallback for people without one
+    setTimeout(() => { window.location.href = 'mailto:' + EMAIL; }, 150);
     const toast = $('.toast');
     toast.classList.add('on');
     tag.classList.add('on');
