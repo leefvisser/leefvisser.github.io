@@ -742,7 +742,7 @@ const PAGES = {
     videos: { after: 3, items: [
       { href: 'https://www.linkedin.com/feed/update/urn:li:activity:7404506763120562176/', poster: 'assets/pages/funda-video-poster.jpg', shape: 'wide',
         cap: 'Small steps ↗', nlCap: 'Kleine stapjes ↗', alt: "Video about rolling out Funda's refreshed visual identity, on LinkedIn", nlAlt: 'Video over de uitrol van de vernieuwde visuele identiteit van Funda, op LinkedIn' },
-      { href: 'https://www.linkedin.com/feed/update/urn:li:activity:7424020647560925184/', poster: 'assets/pages/funda-mission-monday-poster.jpg', shape: 'tall',
+      { href: 'https://www.linkedin.com/feed/update/urn:li:activity:7424020647560925184/', poster: 'assets/pages/funda-mission-monday-poster.jpg?v=2', shape: 'tall',
         cap: 'Mission Monday ↗', nlCap: 'Mission Monday ↗', alt: "Interview with Levi for Funda's Mission Monday series, on LinkedIn", nlAlt: 'Interview met Levi voor de Mission Monday-serie van Funda, op LinkedIn' }
     ] },
     link: { href: 'https://www.funda.nl', label: 'funda.nl ↗' }
