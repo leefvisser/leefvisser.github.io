@@ -22,13 +22,15 @@ const ALL_CARDS = [
     nl: { line: "de kinderbrillenwinkel van m'n beste vriendin" }, href: '#kijkenbij', x: 938, y: 64, tx: 956, ty: 40, r: 3 },
   { id: 'kantine', status: 'sketch', skin: 'kantine', pill: 'website', title: 'Nieuwe<br>Kantine', logo: 'assets/cards/nieuwe-kantine-logo.png',
     label: 'Nieuwe Kantine, website, not started yet', line: "my friends' vegan restaurant, aka my Thursday nights",
-    nl: { label: 'Nieuwe Kantine, website, nog niet begonnen', line: "het vegan restaurant van vrienden, oftewel m'n donderdagavond" }, href: '#kantine', x: 92, y: 612, tx: 64, ty: 600, r: 1.5 },
+    nl: { label: 'Nieuwe Kantine, website, nog niet begonnen', line: "het vegan restaurant van vrienden, oftewel m'n donderdagavond" }, href: '#kantine', x: 92, y: 612, tx: 64, ty: 600, r: 1.5,
+    three: { x: 510, y: 612, tx: 510, ty: 600 } }, // while Hopeloos op zoek is hidden: centred at the bottom instead of alone in a corner
   { id: 'hoz', status: 'in progress', skin: 'hoz', pill: 'writing', title: 'Hopeloos<br>op zoek',
     label: 'Hopeloos op zoek, writing on Instagram', line: 'where I write things down instead of saying them · Instagram ↗',
     nl: { label: 'Hopeloos op zoek, schrijven op Instagram', line: 'waar ik dingen opschrijf in plaats van ze te zeggen · Instagram ↗' }, hoz: true, href: 'https://www.instagram.com/hopeloosopzoek/', external: true, x: 930, y: 596, tx: 956, ty: 600, r: -1.5,
     hidden: true } // off the table until the first post on Friday 18 Dec; remove `hidden` to put it back
 ];
-const CARDS = ALL_CARDS.filter((c) => !c.hidden);
+// With three cards on the table a card can carry `three` for a better spot; once all four are back it uses its normal one.
+const CARDS = ALL_CARDS.filter((c) => !c.hidden).map((c, _, list) => (list.length === 3 && c.three ? { ...c, ...c.three } : c));
 
 
 
