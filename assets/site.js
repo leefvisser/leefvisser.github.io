@@ -559,7 +559,7 @@ function table() {
       const dx = (e.clientX - start.x) / start.s, dy = (e.clientY - start.y) / start.s;
       trail.push({ x: dx, y: dy, t: performance.now() });
       if (trail.length > 6) trail.shift();
-      if (!didMove && Math.abs(dx) + Math.abs(dy) > 4) { didMove = true; slot.classList.add('dragging'); moved[c.id] = true; }
+      if (!didMove && Math.abs(dx) + Math.abs(dy) > 6) { didMove = true; slot.classList.add('dragging'); moved[c.id] = true; }
       if (!didMove) return;
       pos[c.id] = { x: start.ox + dx, y: start.oy + dy, r: 0 };
       place(c);
@@ -1135,7 +1135,12 @@ function openCards() {
     if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     const slot = e.target.closest('.stage .slot, .deck .slot');
     const a = slot ? $('a.card', slot) : e.target.closest('a.card');
-    if (!a || !PAGES[a.dataset.id]) return;
+    if (!a) return;
+    if (!PAGES[a.dataset.id]) {
+      // a link card (Hopeloos op zoek): the slot grabs the pointer for dragging, so the click lands on the slot, not the link. Follow it by hand.
+      if (a.target === '_blank' && !e.target.closest('a.card')) { e.preventDefault(); window.open(a.href, '_blank', 'noopener'); }
+      return;
+    }
     e.preventDefault();
     open(a.dataset.id);
   });
