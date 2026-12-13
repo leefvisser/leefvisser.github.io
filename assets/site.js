@@ -1373,7 +1373,7 @@ document.addEventListener('DOMContentLoaded', () => {
   piano();
 });
 
-// tickle (13 Dec): a mouse shows the bubble while it's over the photo, a tap shows it for 1.8s.
+// tickle (13 Dec): a mouse shows the bubble while it's over the photo, a tap shows it for 1.2s.
 // Done with pointer events instead of CSS :hover, because :hover sticks after a tap on phones.
 (() => {
   const ph = document.querySelector('.about .photo');
@@ -1386,6 +1386,6 @@ document.addEventListener('DOMContentLoaded', () => {
   ph.addEventListener('pointerup', (e) => {
     if (e.pointerType === 'mouse') return;
     ph.classList.remove('tickled'); void ph.offsetWidth; on();
-    tm = setTimeout(off, 1800);
+    tm = setTimeout(off, 1200);
   });
 })();
