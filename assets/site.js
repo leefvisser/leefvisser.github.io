@@ -13,7 +13,7 @@ const ICONS = {
 };
 
 // D · the name is the logo: big, in each project's own typeface. Chip, and one line on what it is to me. No status text.
-const CARDS = [
+const ALL_CARDS = [
   { id: 'funda', status: 'in progress', skin: 'funda', pill: 'product', title: 'Funda', logo: 'assets/cards/funda-logo.svg', straight: true, // Funda brand guide: 'Roteer het logo niet', so this card never tilts
     label: 'Product design at Funda', line: 'where I spend most of my week',
     nl: { label: 'Product design bij Funda', line: "waar ik het grootste deel van m'n week ben" }, href: '#funda', x: 64, y: 40, tx: 64, ty: 40, r: 0 },
@@ -25,8 +25,10 @@ const CARDS = [
     nl: { label: 'Nieuwe Kantine, website, nog niet begonnen', line: "het vegan restaurant van vrienden, oftewel m'n donderdagavond" }, href: '#kantine', x: 92, y: 612, tx: 64, ty: 600, r: 1.5 },
   { id: 'hoz', status: 'in progress', skin: 'hoz', pill: 'writing', title: 'Hopeloos<br>op zoek',
     label: 'Hopeloos op zoek, writing on Instagram', line: 'where I write things down instead of saying them · Instagram ↗',
-    nl: { label: 'Hopeloos op zoek, schrijven op Instagram', line: 'waar ik dingen opschrijf in plaats van ze te zeggen · Instagram ↗' }, hoz: true, href: 'https://www.instagram.com/hopeloosopzoek/', external: true, x: 930, y: 596, tx: 956, ty: 600, r: -1.5 }
+    nl: { label: 'Hopeloos op zoek, schrijven op Instagram', line: 'waar ik dingen opschrijf in plaats van ze te zeggen · Instagram ↗' }, hoz: true, href: 'https://www.instagram.com/hopeloosopzoek/', external: true, x: 930, y: 596, tx: 956, ty: 600, r: -1.5,
+    hidden: true } // off the table until the first post on Friday 18 Dec; remove `hidden` to put it back
 ];
+const CARDS = ALL_CARDS.filter((c) => !c.hidden);
 
 
 
@@ -652,15 +654,16 @@ function table() {
 function deck() {
   const el = $('.deck');
   if (!el) return;
-  const order = [0, 3, 1, 2]; // Funda, Hopeloos op zoek, Kijken Bij, Nieuwe Kantine
-  const list = order.map((i) => CARDS[i]);
+  const order = ['funda', 'hoz', 'kijkenbij', 'kantine']; // Funda, Hopeloos op zoek, Kijken Bij, Nieuwe Kantine (hidden cards drop out)
+  const list = order.map((id) => CARDS.find((c) => c.id === id)).filter(Boolean);
   const n = list.length;
   const rots = [0, 1.5, -1.2, 0.8];
   let idx = 0;
   const pager = $('.pager .pos');
 
-  // four slots, back to front
-  const slots = [3, 2, 1, 0].map((d) => {
+  // up to four slots, back to front (one per card, so nothing shows twice)
+  const depth = Math.min(4, n);
+  const slots = Array.from({ length: depth }, (_, i) => depth - 1 - i).map((d) => {
     const s = document.createElement('div');
     s.className = 'slot';
     s.dataset.depth = d;
@@ -682,7 +685,7 @@ function deck() {
   render(true);
   langHooks.push(() => render(false));
 
-  const topSlot = slots[3];
+  const topSlot = slots[slots.length - 1];
   let start = null, dx = 0;
   topSlot.addEventListener('pointerdown', (e) => {
     start = e.clientX; dx = 0;
