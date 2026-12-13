@@ -402,12 +402,14 @@ body.leaving .top, body.leaving .intro, body.leaving .sticker-pos, body.leaving 
 @media (max-width: 899px) {
   /* iOS Safari (13 Dec): 100dvh runs on under the floating toolbar, the fixed bar doesn't,
      so the pager slid behind the dock. Pin the page to the same box as the fixed bar instead. */
-  body.home { position: fixed; inset: 0; height: auto; padding-bottom: 92px; }
+  body.home { position: fixed; inset: 0; height: auto; padding-bottom: 0; }
+  /* the dock sits in the flow under the deck, so the pager can never slide behind it */
+  body.home .bar { position: relative; flex: none; padding-top: 8px; background: none; }
   .m-home { display: flex; flex-direction: column; flex: 1; min-height: 0; padding: 0 20px 6px; }
   .m-home .small { margin: 20px 0 0; font-size: 15px; line-height: 1.45; }
   .m-home .big { margin: 10px 0 24px; font-size: 30px; line-height: 1.12; }
   .m-home .sel-box { display: none; } /* no selection box on a phone, too busy */
-  .deck { --dh: auto; flex: 1; height: auto; min-height: 230px; max-height: 400px; margin-top: auto; }
+  .deck { --dh: auto; flex: 1; height: auto; min-height: 150px; max-height: 400px; margin-top: auto; }
   .deck .slot { left: 0; right: 0; top: 0; bottom: 34px; width: auto; margin-left: 0; }
   .deck .slot > div, .deck .card { height: 100%; }
   .deck .card { min-height: 0; padding: 28px 28px 24px; border-radius: 12px; }
