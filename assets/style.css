@@ -417,6 +417,13 @@ body.leaving .top, body.leaving .intro, body.leaving .sticker-pos, body.leaving 
   .deck .ttl { font-size: clamp(40px, 12.5vw, 56px); }
   .deck .line { font-size: 15px; margin-top: 18px; }
   .pager { margin-top: 10px; margin-bottom: auto; }
+  /* iOS 26 Safari (13 Dec, round 2): the floating toolbar covers the bottom even with 100svh,
+     and no CSS unit knows how tall it is. So home may scroll a little on a phone: there is always
+     some room under the dock, scrolling shrinks Safari's toolbar, and the dock comes up above it. */
+  body.home { height: auto; min-height: 100vh; min-height: 100svh; overflow: visible; }
+  body.home::after { content: ''; display: block; flex: none; height: 96px; }
+  .deck { flex: 1 0 auto; height: 360px; min-height: 280px; max-height: 400px; }
+  .deck .slot { touch-action: pan-y; } /* sideways is still a swipe, up and down scrolls the page */
 }
 
 /* mobile intro: one running text in one size, the sketchbook part in ink */
