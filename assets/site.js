@@ -4,8 +4,8 @@ const EMAIL = 'hello@[domain]'; // TODO: echte mailadres zodra het domein er is
 
 // socials, rechtsboven in de header. Vervang '#' door je echte links; een nieuwe erbij = een regel erbij (plus een icoon in ICONS).
 const SOCIALS = [
-  { id: 'linkedin', label: 'LinkedIn', href: '#' },
-  { id: 'instagram', label: 'Instagram', href: '#' }
+  { id: 'linkedin', label: 'LinkedIn', href: 'https://www.linkedin.com/in/levivisser/' },
+  { id: 'instagram', label: 'Instagram', href: 'https://www.instagram.com/leefvisser/' }
 ];
 const ICONS = {
   linkedin: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="4.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="8" cy="8" r="1.25" fill="currentColor"/><path d="M8 11v6M12 17v-6M12 13.6c0-1.6 1-2.6 2.4-2.6S16.6 12 16.6 13.6V17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
