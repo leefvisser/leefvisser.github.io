@@ -400,7 +400,9 @@ body.leaving .top, body.leaving .intro, body.leaving .sticker-pos, body.leaving 
 
 /* ---------- mobile home: intro on top, one big card filling the rest, pager right under it ---------- */
 @media (max-width: 899px) {
-  body.home { padding-bottom: 92px; }
+  /* iOS Safari (13 Dec): 100dvh runs on under the floating toolbar, the fixed bar doesn't,
+     so the pager slid behind the dock. Pin the page to the same box as the fixed bar instead. */
+  body.home { position: fixed; inset: 0; height: auto; padding-bottom: 92px; }
   .m-home { display: flex; flex-direction: column; flex: 1; min-height: 0; padding: 0 20px 6px; }
   .m-home .small { margin: 20px 0 0; font-size: 15px; line-height: 1.45; }
   .m-home .big { margin: 10px 0 24px; font-size: 30px; line-height: 1.12; }
