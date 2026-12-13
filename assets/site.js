@@ -747,8 +747,8 @@ const PAGES = {
     ] },
     // 13 Dec: the people, right after the videos. Colleagues are recognisable: check with them before this goes live.
     people: { figs: 'pair', images: [
-      { src: 'assets/pages/funda-team-insights.jpg', alt: 'Photobooth strip from the Funda Christmas party 2026 with Team Insights', nlAlt: 'Fotostrip van het Funda-kerstfeest 2026 met Team Insights', cap: 'Team Insights, Christmas 2026', nlCap: 'Team Insights, kerst 2026' },
-      { src: 'assets/pages/funda-product-design-team.jpg', alt: 'The Funda product design team in a hotel lobby full of plants', nlAlt: 'Het product design-team van Funda in een lobby vol planten', cap: 'The product design team', nlCap: 'Het product design-team' }
+      { src: 'assets/pages/funda-product-design-team.jpg?v=2', alt: 'Photobooth strip from the Funda Christmas party 2026 with the product design team', nlAlt: 'Fotostrip van het Funda-kerstfeest 2026 met het product design-team', cap: 'The product design team, Christmas 2026', nlCap: 'Het product design-team, kerst 2026' },
+      { src: 'assets/pages/funda-team-insights.jpg?v=2', alt: 'Team Insights in a lobby full of plants', nlAlt: 'Team Insights in een lobby vol planten', cap: 'Team Insights', nlCap: 'Team Insights' }
     ] },
     link: { href: 'https://www.funda.nl', label: 'funda.nl ↗' }
   },
