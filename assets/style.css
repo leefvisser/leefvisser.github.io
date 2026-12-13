@@ -445,6 +445,7 @@ body.leaving .top, body.leaving .intro, body.leaving .sticker-pos, body.leaving 
   .photo .nametag { width: 108px; right: -28px; top: -22px; }
 }
 /* tickle (13 Dec): hover the photo (or tap it on a phone) and Levi complains in a speech bubble.
+   Driven by the .tickled class from site.js, not :hover, because :hover sticks after a tap on phones.
    You trigger it yourself, so it doesn't count as the screen's one wink. 150ms in, tiny squirm, max 4deg. */
 .photo .pic { transition: transform .3s var(--ease); }
 .photo .pic { position: relative; }
@@ -460,11 +461,6 @@ body.leaving .top, body.leaving .intro, body.leaving .sticker-pos, body.leaving 
   transform: translateY(-50%) rotate(45deg) skew(12deg, 12deg); }
 .photo.tickled .tickle { opacity: 1; transform: rotate(-4deg); }
 .photo.tickled .pic { animation: squirm .45s var(--ease) both; }
-@media (hover: hover) {
-  .photo:hover .tickle { opacity: 1; transform: rotate(-4deg); }
-  .photo:hover .pic { animation: squirm .45s var(--ease) both; }
-  .photo:hover .pic .laugh { opacity: 1; }
-}
 @keyframes squirm { 25% { transform: rotate(-1.5deg); } 55% { transform: rotate(1.2deg); } 80% { transform: rotate(-.5deg); } 100% { transform: none; } }
 @media (max-width: 899px) { .tickle { right: 60%; max-width: 100px; padding: 7px 10px 6px; font-size: 11.5px; } }
 @media (prefers-reduced-motion: reduce) { .hi-tag { transition: opacity .2s; transform: rotate(-5deg); } }

@@ -1373,14 +1373,19 @@ document.addEventListener('DOMContentLoaded', () => {
   piano();
 });
 
-// tickle (13 Dec): on a phone there is no hover, so a tap on the photo shows the speech bubble for a moment
+// tickle (13 Dec): a mouse shows the bubble while it's over the photo, a tap shows it for 1.8s.
+// Done with pointer events instead of CSS :hover, because :hover sticks after a tap on phones.
 (() => {
   const ph = document.querySelector('.about .photo');
   if (!ph) return;
   let tm;
-  ph.addEventListener('click', () => {
-    if (matchMedia('(hover: hover)').matches) return;
-    ph.classList.remove('tickled'); void ph.offsetWidth; ph.classList.add('tickled');
-    clearTimeout(tm); tm = setTimeout(() => ph.classList.remove('tickled'), 1800);
+  const on = () => { clearTimeout(tm); ph.classList.add('tickled'); };
+  const off = () => { clearTimeout(tm); ph.classList.remove('tickled'); };
+  ph.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') on(); });
+  ph.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') off(); });
+  ph.addEventListener('pointerup', (e) => {
+    if (e.pointerType === 'mouse') return;
+    ph.classList.remove('tickled'); void ph.offsetWidth; on();
+    tm = setTimeout(off, 1800);
   });
 })();
