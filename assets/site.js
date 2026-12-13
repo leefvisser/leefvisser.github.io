@@ -1,4 +1,4 @@
-// Levi Visser, sketchbook 2027. Plain JavaScript, no build step.
+// Levi Visser, things I make 2027. Plain JavaScript, no build step.
 
 const EMAIL = 'hello@[domain]'; // TODO: echte mailadres zodra het domein er is
 
@@ -58,13 +58,13 @@ const STICKER_COLORS = [
 // ---------- language: English lives in the HTML, Dutch lives here ----------
 // Add a translation: give the element data-i18n="key" in the HTML and put the key below.
 const NL = {
-  'title.home': 'Levi Visser, schetsboek 2027',
+  'title.home': 'Levi Visser, dingen die ik maak',
   'title.about': 'Over mij, Levi Visser',
-  'desc': 'Levi Visser, product designer bij Funda. Halve ideeën die uit de hand liepen: websites voor vrienden, teksten die ik niet hardop zeg, en meer dingen waar ik echt trots op ben dan ik wil toegeven.',
+  'desc': 'Levi Visser, product designer bij Funda. Dingen voor vrienden, dingen voor mezelf, en dingen die eigenlijk klein zouden blijven.',
   'nick': 'of gewoon Leef',
-  'intro.small': 'Ik ben Levi, product designer bij Funda. Daar ontwerp ik voor anderen,|hier ben ik vooral een beetje aan het klooien. Dit is mijn schetsboek:',
-  'intro.big': 'halve ideeën die uit de hand liepen,|en meer dingen waar ik *echt*|trots op ben dan ik toegeef.',
-  'sketchbook': 'Schetsboek',
+  'intro.small': 'Ik ben Levi, product designer bij Funda. Daar ontwerp ik voor anderen,|dit maak ik daarbuiten:',
+  'intro.big': 'dingen voor vrienden,|dingen voor mezelf, en dingen|die *eigenlijk* klein zouden blijven.',
+  'projects': 'Projecten',
   'swipe': 'swipe →',
   'byday': 'Overdag product designer bij Funda',
   'drag': 'Schuif de kaarten maar rond. Ik ruim later wel op (niet)',
@@ -105,7 +105,7 @@ const NL = {
   'cover.home.k': 'terug op tafel',
   'cover.about': 'Over mij',
   'cover.about.k': 'een beetje over mij',
-  'cover.open.k': 'schetsboek 2027'
+  'cover.open.k': 'dingen die ik maak, 2027'
 };
 
 const STICKER_NL = [
@@ -480,7 +480,7 @@ function table() {
     if (first) {
       topCard = document.createElement('div');
       topCard.className = 'slot top-card';
-      topCard.innerHTML = `<div class="tilt"><div class="card k-cover"><div class="meta"><span></span></div><div><div class="ttl">Levi Visser</div><div class="kind">${t('cover.open.k', 'sketchbook 2027')}</div></div></div><div class="batt-open">${BATTERY_SVG}</div></div>`;
+      topCard.innerHTML = `<div class="tilt"><div class="card k-cover"><div class="meta"><span></span></div><div><div class="ttl">Levi Visser</div><div class="kind">${t('cover.open.k', 'things I make, 2027')}</div></div></div><div class="batt-open">${BATTERY_SVG}</div></div>`;
       stage.appendChild(topCard);
     }
     const T = first
