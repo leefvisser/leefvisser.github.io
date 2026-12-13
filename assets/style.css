@@ -507,6 +507,7 @@ html.card-open, html.card-open body { overflow: hidden; }
 .op-figs { display: grid; gap: 14px; margin: 28px 0 8px; }
 .op-figs.duo { grid-template-columns: 2.6fr 1fr; align-items: start; }
 .op-figs.trio { grid-template-columns: 2.6fr 1fr; align-items: start; }
+.op-figs.pair { grid-template-columns: 1fr 1fr; margin-top: 4px; }
 .op-figs.trio figure:first-child { grid-column: 1 / -1; }
 .op-figs figure { margin: 0; }
 .op-figs img { display: block; width: 100%; height: auto; border-radius: 6px; box-shadow: 0 0 0 1px rgba(0,0,0,.06); }

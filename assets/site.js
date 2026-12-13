@@ -745,6 +745,11 @@ const PAGES = {
       { href: 'https://www.linkedin.com/feed/update/urn:li:activity:7424020647560925184/', poster: 'assets/pages/funda-mission-monday-poster.jpg?v=2', shape: 'tall',
         cap: 'Mission Monday ↗', nlCap: 'Mission Monday ↗', alt: "Interview with Levi for Funda's Mission Monday series, on LinkedIn", nlAlt: 'Interview met Levi voor de Mission Monday-serie van Funda, op LinkedIn' }
     ] },
+    // 13 Dec: the people, right after the videos. Colleagues are recognisable: check with them before this goes live.
+    people: { figs: 'pair', images: [
+      { src: 'assets/pages/funda-team-insights.jpg', alt: 'Photobooth strip from the Funda Christmas party 2026 with Team Insights', nlAlt: 'Fotostrip van het Funda-kerstfeest 2026 met Team Insights', cap: 'Team Insights, Christmas 2026', nlCap: 'Team Insights, kerst 2026' },
+      { src: 'assets/pages/funda-product-design-team.jpg', alt: 'The Funda product design team in a hotel lobby full of plants', nlAlt: 'Het product design-team van Funda in een lobby vol planten', cap: 'The product design team', nlCap: 'Het product design-team' }
+    ] },
     link: { href: 'https://www.funda.nl', label: 'funda.nl ↗' }
   },
   kijkenbij: {
@@ -1013,7 +1018,7 @@ function openCards() {
     const nl = LANG === 'nl';
     const figHTML = (b) => `<div class="op-figs ${b.figs}">${b.images.map((im) => `<figure><img src="${im.src}" alt="${nl ? im.nlAlt : im.alt}" loading="lazy" draggable="false"><figcaption>${nl ? im.nlCap : im.cap}</figcaption></figure>`).join('')}</div>`;
     // a poster that opens the video elsewhere (Funda card, 13 Dec). Play button only, no autoplay.
-    const videosHTML = (vs, nl) => `<div class="op-videos">${vs.items.map((v) => videoHTML(v, nl)).join('')}</div>`;
+    const videosHTML = (vs, nl) => `<div class="op-videos">${vs.items.map((v) => videoHTML(v, nl)).join('')}</div>${p.people ? figHTML(p.people) : ''}`;
     const videoHTML = (v, nl) => `<a class="op-video ${v.shape || 'wide'}${v.poster ? '' : ' no-poster'}" href="${v.href}" target="_blank" rel="noopener" aria-label="${nl ? v.nlAlt : v.alt}">${v.poster ? `<img src="${v.poster}" alt="" loading="lazy" draggable="false">` : ''}<span class="op-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span><span class="op-vcap">${nl ? v.nlCap : v.cap}</span></a>`;
     const body = p.blocks ? p.blocks.map((b) => {
       if (b.lede) return `<p class="op-lede">${nl ? b.nl : b.lede}</p>`;
