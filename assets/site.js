@@ -79,6 +79,7 @@ const NL = {
   'tidy.sticker': 'vooruit,\nnu 100',
   'photo.alt': 'Levi in een spijkerjasje',
   'photo.tag': 'dat ben ik.\nhoi.',
+  'photo.tickle': 'HOU OP, DAT KIETELT',
   'about.h1': 'Hoi, ik ben Levi.<br><span>Of gewoon <span class="serif-i">Leef</span>.</span>',
   'about.lede': "Overdag ben ik product designer bij Funda, en daar zit ik echt op m'n plek. Daarnaast maak ik websites voor mensen die ik leuk vind, schrijf ik korte stukjes op Instagram en bouw ik veel te veel systemen voor m'n eigen zijprojecten.",
   'fact.1': 'Ik ben meestal 0 of 100. Of iets doet me niks, of ik duik er helemaal in. Nog voor ik één woord heb geschreven, staat het hele systeem al.',
@@ -1371,3 +1372,15 @@ document.addEventListener('DOMContentLoaded', () => {
   arrive();
   piano();
 });
+
+// tickle (13 Dec): on a phone there is no hover, so a tap on the photo shows the speech bubble for a moment
+(() => {
+  const ph = document.querySelector('.about .photo');
+  if (!ph) return;
+  let tm;
+  ph.addEventListener('click', () => {
+    if (matchMedia('(hover: hover)').matches) return;
+    ph.classList.remove('tickled'); void ph.offsetWidth; ph.classList.add('tickled');
+    clearTimeout(tm); tm = setTimeout(() => ph.classList.remove('tickled'), 1800);
+  });
+})();
