@@ -63,6 +63,7 @@ const NL = {
   'title.home': 'Levi Visser, dingen die ik maak',
   'title.about': 'Over mij, Levi Visser',
   'desc': 'Levi Visser, product designer bij Funda. Dingen voor vrienden, dingen voor mezelf, en dingen die eigenlijk klein zouden blijven.',
+  'desc.about': 'Over Levi, of gewoon Leef: product designer bij Funda, thuis achter de piano, en hoe ik hier terecht ben gekomen.',
   'nick': 'of gewoon Leef',
   'intro.small': 'Ik ben Levi, product designer bij Funda. Daar ontwerp ik voor anderen,|dit maak ik daarbuiten:',
   'intro.big': 'dingen voor vrienden,|dingen voor mezelf, en dingen|die *eigenlijk* klein zouden blijven.',
