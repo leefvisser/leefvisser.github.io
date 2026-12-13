@@ -728,31 +728,35 @@ function deck() {
 const PAGES = {
   funda: {
     num: '2027 / 002',
-    body: [
-      "This is where I spend most of my week. I'm a product designer in Team Insights, where we turn a lot of housing data into stuff people can actually use.",
-      "I came in through a four-month consultancy and somehow never left. Along the way my manager at the time and I shaped a role that didn't exist yet: hands-on design plus design ops. So next to my team work I look after the design system, make workflows a bit less painful and try to get product, dev, marketing and brand on the same page. Very satisfying for someone who likes building systems a bit too much.",
-      "Two videos if you'd rather hear it than read it. One about rolling out Funda's refreshed look in lots of small steps instead of one big bang. And a short interview for Funda's Mission Monday series, about what keeps me going there.",
-      "No cases here yet. Not because I'm being mysterious, I just want to do them properly. Later."
+    case: true, // editorial layout (13 Dec): wide panel, text and pictures take turns. Still no cases, just more room.
+    blocks: [
+      { lede: "This is where I spend most of my week.", nl: "Hier ben ik het grootste deel van m'n week." },
+      { p: "I'm a product designer in Team Insights, where we turn a lot of housing data into stuff people can actually use.",
+        nl: "Ik ben product designer in Team Insights, waar we heel veel woningdata omzetten in dingen waar mensen echt iets aan hebben." },
+      { figs: 'one', images: [
+        { src: 'assets/pages/funda-team-insights-wide.jpg', alt: 'Team Insights in a lobby full of plants', nlAlt: 'Team Insights in een lobby vol planten', cap: 'Team Insights', nlCap: 'Team Insights' }
+      ] },
+      { h: "A role that didn't exist yet", nlh: 'Een rol die nog niet bestond',
+        p: "I came in through a four-month consultancy and somehow never left. Along the way my manager at the time and I shaped a role that didn't exist yet: hands-on design plus design ops.",
+        nl: "Ik kwam binnen via een consultancy van vier maanden en ben eigenlijk nooit meer weggegaan. Onderweg hebben mijn manager van toen en ik een rol bedacht die nog niet bestond: hands-on design plus design ops." },
+      { split: { src: 'assets/pages/funda-product-design-team.jpg?v=2', alt: 'Photobooth strip from the Funda Christmas party 2026 with the product design team', nlAlt: 'Fotostrip van het Funda-kerstfeest 2026 met het product design-team', cap: 'The product design team, Christmas 2026', nlCap: 'Het product design-team, kerst 2026' },
+        h: 'Somewhere between teams', nlh: 'Ergens tussen teams in',
+        p: "So next to my team work I look after the design system, make workflows a bit less painful and try to get product, dev, marketing and brand on the same page. Very satisfying for someone who likes building systems a bit too much.",
+        nl: "Dus naast mijn teamwerk zorg ik voor het design system, maak ik workflows wat minder pijnlijk en probeer ik product, dev, marketing en brand op één lijn te krijgen. Heerlijk voor iemand die iets te graag systemen bouwt." },
+      { h: 'Rather watch than read?', nlh: 'Liever kijken dan lezen?',
+        p: "One video about rolling out Funda's refreshed look in lots of small steps, and a short interview for Funda's Mission Monday series.",
+        nl: "Eén video over hoe we de vernieuwde look van Funda in heel veel kleine stapjes hebben uitgerold, en een kort interview voor Funda's Mission Monday-serie." },
+      // Both videos live on LinkedIn (Funda's posts). Poster + link until Funda shares the original files; then swap for a real <video>.
+      { videos: [
+        { href: 'https://www.linkedin.com/feed/update/urn:li:activity:7404506763120562176/', poster: 'assets/pages/funda-video-poster.jpg', shape: 'wide',
+          cap: 'Small steps ↗', nlCap: 'Kleine stapjes ↗', alt: "Video about rolling out Funda's refreshed visual identity, on LinkedIn", nlAlt: 'Video over de uitrol van de vernieuwde visuele identiteit van Funda, op LinkedIn' },
+        { href: 'https://www.linkedin.com/feed/update/urn:li:activity:7424020647560925184/', poster: 'assets/pages/funda-mission-monday-poster.jpg?v=2', shape: 'tall',
+          cap: 'Mission Monday ↗', nlCap: 'Mission Monday ↗', alt: "Interview with Levi for Funda's Mission Monday series, on LinkedIn", nlAlt: 'Interview met Levi voor de Mission Monday-serie van Funda, op LinkedIn' }
+      ] },
+      { h: 'No cases yet', nlh: 'Nog geen cases', note: true,
+        p: "Not because I'm being mysterious, I just want to do them properly. Later.",
+        nl: 'Niet omdat ik mysterieus doe, ik wil ze gewoon goed doen. Later.' }
     ],
-    nl: [
-      "Hier ben ik het grootste deel van m'n week. Ik ben product designer in Team Insights, waar we heel veel woningdata omzetten in dingen waar mensen echt iets aan hebben.",
-      "Ik kwam binnen via een consultancy van vier maanden en ben eigenlijk nooit meer weggegaan. Onderweg hebben mijn manager van toen en ik een rol bedacht die nog niet bestond: hands-on design plus design ops. Dus naast mijn teamwerk zorg ik voor het design system, maak ik workflows wat minder pijnlijk en probeer ik product, dev, marketing en brand op één lijn te krijgen. Heerlijk voor iemand die iets te graag systemen bouwt.",
-      "Twee video's, voor als je het liever hoort dan leest. Eén over hoe we de vernieuwde look van Funda in heel veel kleine stapjes hebben uitgerold in plaats van in één klap. En een kort interview voor Funda's Mission Monday-serie, over wat mij daar drijft.",
-      "Nog geen cases hier. Niet omdat ik mysterieus doe, ik wil ze gewoon goed doen. Later."
-    ],
-    // 13 Dec: both videos live on LinkedIn (Funda's posts). Poster + link until Funda shares the original files; then swap for a real <video>.
-    // Wide (16:9) + tall (4:5) side by side, same height. Without a poster a quiet placeholder shows.
-    videos: { after: 3, items: [
-      { href: 'https://www.linkedin.com/feed/update/urn:li:activity:7404506763120562176/', poster: 'assets/pages/funda-video-poster.jpg', shape: 'wide',
-        cap: 'Small steps ↗', nlCap: 'Kleine stapjes ↗', alt: "Video about rolling out Funda's refreshed visual identity, on LinkedIn", nlAlt: 'Video over de uitrol van de vernieuwde visuele identiteit van Funda, op LinkedIn' },
-      { href: 'https://www.linkedin.com/feed/update/urn:li:activity:7424020647560925184/', poster: 'assets/pages/funda-mission-monday-poster.jpg?v=2', shape: 'tall',
-        cap: 'Mission Monday ↗', nlCap: 'Mission Monday ↗', alt: "Interview with Levi for Funda's Mission Monday series, on LinkedIn", nlAlt: 'Interview met Levi voor de Mission Monday-serie van Funda, op LinkedIn' }
-    ] },
-    // 13 Dec: the people, right after the videos. Colleagues are recognisable: check with them before this goes live.
-    people: { figs: 'pair', images: [
-      { src: 'assets/pages/funda-product-design-team.jpg?v=2', alt: 'Photobooth strip from the Funda Christmas party 2026 with the product design team', nlAlt: 'Fotostrip van het Funda-kerstfeest 2026 met het product design-team', cap: 'The product design team, Christmas 2026', nlCap: 'Het product design-team, kerst 2026' },
-      { src: 'assets/pages/funda-team-insights.jpg?v=2', alt: 'Team Insights in a lobby full of plants', nlAlt: 'Team Insights in een lobby vol planten', cap: 'Team Insights', nlCap: 'Team Insights' }
-    ] },
     link: { href: 'https://www.funda.nl', label: 'funda.nl ↗' }
   },
   kijkenbij: {
@@ -1021,16 +1025,20 @@ function openCards() {
     const nl = LANG === 'nl';
     const figHTML = (b) => `<div class="op-figs ${b.figs}">${b.images.map((im) => `<figure><img src="${im.src}" alt="${nl ? im.nlAlt : im.alt}" loading="lazy" draggable="false"><figcaption>${nl ? im.nlCap : im.cap}</figcaption></figure>`).join('')}</div>`;
     // a poster that opens the video elsewhere (Funda card, 13 Dec). Play button only, no autoplay.
-    const videosHTML = (vs, nl) => `<div class="op-videos">${vs.items.map((v) => videoHTML(v, nl)).join('')}</div>${p.people ? figHTML(p.people) : ''}`;
+    const videosHTML = (items) => `<div class="op-videos">${items.map((v) => videoHTML(v, nl)).join('')}</div>`;
+    // picture and text side by side (Funda, 13 Dec); stacks on a phone
+    const splitHTML = (b) => `<div class="op-split"><figure><img src="${b.split.src}" alt="${nl ? b.split.nlAlt : b.split.alt}" loading="lazy" draggable="false"><figcaption>${nl ? b.split.nlCap : b.split.cap}</figcaption></figure><div>${b.h ? `<h3 class="op-h">${nl ? b.nlh : b.h}</h3>` : ''}<p>${nl ? b.nl : b.p}</p></div></div>`;
     const videoHTML = (v, nl) => `<a class="op-video ${v.shape || 'wide'}${v.poster ? '' : ' no-poster'}" href="${v.href}" target="_blank" rel="noopener" aria-label="${nl ? v.nlAlt : v.alt}">${v.poster ? `<img src="${v.poster}" alt="" loading="lazy" draggable="false">` : ''}<span class="op-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span><span class="op-vcap">${nl ? v.nlCap : v.cap}</span></a>`;
     const body = p.blocks ? p.blocks.map((b) => {
       if (b.lede) return `<p class="op-lede">${nl ? b.nl : b.lede}</p>`;
       if (b.list) return `<ul class="op-list">${b.list.map(([en, n]) => `<li>${nl ? n : en}</li>`).join('')}</ul>`;
       if (b.route) return id === 'kantine' ? routeKantine() : routeSVG();
       if (b.figs) return figHTML(b);
+      if (b.videos) return videosHTML(b.videos);
+      if (b.split) return splitHTML(b);
       if (b.h) return `<h3 class="op-h${b.note ? ' op-still' : ''}">${b.n ? `<span class="op-n">${b.n}</span>` : ''}${nl ? b.nlh : b.h}</h3><p>${nl ? b.nl : b.p}</p>`;
       return `<p>${nl ? b.nl : b.p}</p>`;
-    }).join('') : (nl ? p.nl : p.body).map((s, i) => `${p.videos && p.videos.after === i ? videosHTML(p.videos, nl) : ''}<p>${s}</p>`).join('');
+    }).join('') : (nl ? p.nl : p.body).map((s) => `<p>${s}</p>`).join('');
     const status = LANG === 'nl' ? (STATUS_NL[c.status] || c.status) : c.status;
     const figs = p.images && !p.blocks ? `<div class="op-figs ${p.figs}">${p.images.map((im) => `<figure><img src="${im.src}" alt="${LANG === 'nl' ? im.nlAlt : im.alt}" loading="lazy" draggable="false"><figcaption>${LANG === 'nl' ? im.nlCap : im.cap}</figcaption></figure>`).join('')}</div>` : '';
     const link = p.link ? `<a class="op-link" href="${p.link.href}" target="_blank" rel="noopener">${p.link.label}</a>` : '';

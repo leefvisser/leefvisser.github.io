@@ -620,3 +620,21 @@ svg.route { display: block; width: 100%; height: auto; font-family: 'Inter Tight
   .op-figs.side { grid-template-columns: minmax(0, 260px); }
   .op-figs.duo-r { grid-template-columns: 1fr 1fr; }
 }
+
+/* Funda, editorial (13 Dec): Funda's own type for lede and headings, a picture next to text, videos without a long intro */
+.skin-funda .op-lede { font-family: 'Figtree', system-ui, sans-serif; font-weight: 600; color: #333; letter-spacing: -.015em; }
+.skin-funda .op-h { font-family: 'Figtree', system-ui, sans-serif; font-weight: 600; font-size: 28px; letter-spacing: -.01em; color: #333; }
+.skin-funda .op-h.op-still { font-size: 22px; }
+.skin-funda .op-figs.one { margin: 32px 0 8px; }
+.op-split { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 40px; align-items: center; margin: 56px 0 8px; }
+.op-split figure { margin: 0; }
+.op-split img { display: block; width: 100%; height: auto; border-radius: 6px; box-shadow: 0 0 0 1px rgba(0,0,0,.06); }
+.op-split figcaption { margin-top: 8px; font-size: 13px; opacity: .65; }
+.op-split .op-h { margin-top: 0; }
+.op-split p { margin: 0; }
+.skin-funda .op-h + p + .op-videos, .op-videos:first-child { margin-top: 20px; }
+@media (max-width: 899px) {
+  .op-split { grid-template-columns: 1fr; gap: 20px; margin-top: 44px; }
+  .op-split figure { max-width: 300px; }
+  .skin-funda .op-h { font-size: 24px; }
+}
