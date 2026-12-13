@@ -175,7 +175,7 @@ h1:hover .pin { transform: rotate(-8deg) scale(1.05); }
 .skin-kijkenbij .pill { background: #C89850; color: #142C14; }
 .skin-kijkenbij .ttl { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: 40px; line-height: .95; letter-spacing: 0; color: #D9AE68; }
 .skin-kijkenbij .line { opacity: .8; }
-.card .mark { width: 46px; height: 46px; margin: 0; transition: transform .3s var(--ease); }
+.card .mark { width: 46px; height: 46px; margin: 0 0 -26px; transition: transform .3s var(--ease); } /* the mark hangs down next to the pill instead of making the top row taller: otherwise a two-line NL line pushes the card past its bottom padding (13 Dec) */
 .slot:hover .card .mark, .deck .card:hover .mark { transform: rotate(-4deg) translateY(-2px); }
 
 /* Nieuwe Kantine: their own logo and colours from the redesign (05 Designrichtingen). Bosgroen, tomaat, crème.
