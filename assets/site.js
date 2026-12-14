@@ -1014,9 +1014,13 @@ function openCards() {
   const layer = document.createElement('div');
   layer.className = 'open-layer';
   layer.hidden = true;
-  layer.innerHTML = '<div class="open-dim"></div><div class="open-panel" role="dialog" aria-modal="true" tabindex="-1"></div>';
+  layer.innerHTML = '<div class="open-dim"></div><div class="op-shadow" aria-hidden="true"></div><div class="open-panel" role="dialog" aria-modal="true" tabindex="-1"></div>';
   document.body.appendChild(layer);
-  const dim = $('.open-dim', layer), panel = $('.open-panel', layer);
+  const dim = $('.open-dim', layer), panel = $('.open-panel', layer), shadow = $('.op-shadow', layer);
+  // the shadow lives on its own layer behind the panel (14 Dec): the panel's clip-path during the unfold
+  // would cut a shadow on the panel itself away, and then it popped in at the end
+  const syncShadow = () => Object.assign(shadow.style, { left: panel.style.left, top: panel.style.top, width: panel.offsetWidth + 'px', height: panel.offsetHeight + 'px' });
+  if (window.ResizeObserver) new ResizeObserver(() => { if (current && !busy) syncShadow(); }).observe(panel);
   let current = null, lastFocus = null, pushed = false, busy = false;
 
   const card = (id) => CARDS.find((c) => c.id === id);
@@ -1047,6 +1051,7 @@ function openCards() {
     const status = LANG === 'nl' ? (STATUS_NL[c.status] || c.status) : c.status;
     const figs = p.images && !p.blocks ? `<div class="op-figs ${p.figs}">${p.images.map((im) => `<figure><img src="${im.src}" alt="${LANG === 'nl' ? im.nlAlt : im.alt}" loading="lazy" draggable="false"><figcaption>${LANG === 'nl' ? im.nlCap : im.cap}</figcaption></figure>`).join('')}</div>` : '';
     const link = p.link ? `<a class="op-link" href="${p.link.href}" target="_blank" rel="noopener">${p.link.label}</a>` : '';
+    shadow.className = `op-shadow sh-${c.skin}`;
     panel.className = `open-panel skin-${c.skin} s-${c.status.replace(' ', '-')}${p.case ? ' is-case' : ''}`;
     panel.setAttribute('aria-label', tx.label);
     panel.innerHTML = `
@@ -1109,6 +1114,17 @@ function openCards() {
     ];
   }
 
+  function shadowFrames(f, to) {
+    const s = f.w / to.w;
+    const x = f.cx - (to.w * s) / 2 - to.left, y = f.cy - (f.h) / 2 - to.top;
+    const h0 = Math.min(to.h, f.h / s);
+    const r1 = getComputedStyle(shadow).borderRadius;
+    return [
+      { transform: `translate(${x}px, ${y}px) scale(${s}) rotate(${f.r}deg)`, height: h0 + 'px', borderRadius: (6 / s) + 'px' },
+      { transform: 'none', height: to.h + 'px', borderRadius: r1 }
+    ];
+  }
+
   function open(id, opts = {}) {
     if (!PAGES[id] || !card(id) || busy) return; // a hidden card's page doesn't open either, not even via #kijkenbij
     if (current) { hideSrc(current, false); }
@@ -1118,6 +1134,7 @@ function openCards() {
     layer.hidden = false;
     panel.style.visibility = 'hidden';
     const to = target();
+    syncShadow();
     panel.style.visibility = '';
     document.documentElement.classList.add('card-open');
     requestAnimationFrame(() => layer.classList.add('on'));
@@ -1127,10 +1144,11 @@ function openCards() {
       busy = true;
       const inner = $$('.op-head, .op-body, .op-close', panel);
       inner.forEach((el) => el.animate([{ opacity: 0 }, { opacity: 0, offset: .25 }, { opacity: 1 }], { duration: 600, easing: 'cubic-bezier(.2,.7,.2,1)' }));
+      shadow.animate(shadowFrames(f, to), { duration: 600, easing: 'cubic-bezier(.2,.7,.2,1)' });
       const an = panel.animate(frames(f, to), { duration: 600, easing: 'cubic-bezier(.2,.7,.2,1)' });
       an.onfinish = an.oncancel = () => { busy = false; };
     } else if (!REDUCED) {
-      panel.animate([{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }], { duration: 300, easing: 'cubic-bezier(.2,.7,.2,1)' });
+      [panel, shadow].forEach((el) => el.animate([{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }], { duration: 300, easing: 'cubic-bezier(.2,.7,.2,1)' }));
     }
     panel.focus({ preventScroll: true });
     panel.scrollTop = 0;
@@ -1159,8 +1177,9 @@ function openCards() {
       const to = { left: parseFloat(panel.style.left), top: parseFloat(panel.style.top), w: panel.offsetWidth, h: panel.offsetHeight };
       panel.scrollTop = 0;
       $$('.op-head, .op-body, .op-close', panel).forEach((el) => el.animate([{ opacity: 1 }, { opacity: 0, offset: .6 }, { opacity: 0 }], { duration: 450, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'forwards' }));
+      const sh = shadow.animate(shadowFrames(f, to).reverse(), { duration: 450, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'forwards' });
       const an = panel.animate(frames(f, to).reverse(), { duration: 450, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'forwards' });
-      an.onfinish = () => { an.cancel(); done(); };
+      an.onfinish = () => { an.cancel(); sh.cancel(); done(); };
     } else done();
     if (opts.fromHistory) { pushed = false; return; }
     if (pushed) { pushed = false; try { history.back(); } catch (e) {} }
@@ -1188,14 +1207,14 @@ function openCards() {
   panel.addEventListener('touchmove', (e) => {
     if (!pull) return;
     pull.d = Math.max(0, e.touches[0].clientY - pull.y);
-    if (pull.d > 0 && panel.scrollTop <= 0) panel.style.transform = `translateY(${pull.d * .6}px)`;
+    if (pull.d > 0 && panel.scrollTop <= 0) panel.style.transform = shadow.style.transform = `translateY(${pull.d * .6}px)`;
   }, { passive: true });
   panel.addEventListener('touchend', () => {
     if (!pull) return;
     const d = pull.d; pull = null;
-    panel.style.transition = 'transform .3s cubic-bezier(.2,.7,.2,1)';
-    panel.style.transform = '';
-    setTimeout(() => { panel.style.transition = ''; }, 320);
+    panel.style.transition = shadow.style.transition = 'transform .3s cubic-bezier(.2,.7,.2,1)';
+    panel.style.transform = shadow.style.transform = '';
+    setTimeout(() => { panel.style.transition = shadow.style.transition = ''; }, 320);
     if (d > 90) close();
   });
   layer.addEventListener('click', (e) => { if (e.target === layer) close(); });
@@ -1215,8 +1234,8 @@ function openCards() {
     if (PAGES[id] && id !== current) open(id, { push: false });
     else if (!PAGES[id] && current) close({ fromHistory: true });
   });
-  window.addEventListener('resize', () => { if (current && !busy) target(); });
-  langHooks.push(() => { if (current) { render(current); target(); hideSrc(current, true); } });
+  window.addEventListener('resize', () => { if (current && !busy) { target(); syncShadow(); } });
+  langHooks.push(() => { if (current) { render(current); target(); syncShadow(); hideSrc(current, true); } });
 
   // landing on #kijkenbij: the card is already open, the table is around it
   const start = location.hash.slice(1);

@@ -483,9 +483,12 @@ html.card-open, html.card-open body { overflow: hidden; }
 .open-panel {
   position: absolute; left: 0; top: 0; overflow: auto; overscroll-behavior: contain;
   border-radius: 12px; transform-origin: 0 0; outline: none;
-  box-shadow: 0 3px 6px rgba(0,0,0,.08), 0 24px 60px rgba(0,0,0,.16);
 }
-.open-panel.skin-kantine { box-shadow: 0 3px 6px rgba(0,0,0,.06), 0 24px 60px rgba(0,0,0,.12) !important; }
+/* the shadow sits on its own layer behind the panel and moves along with it (14 Dec):
+   on the panel itself the clip-path of the unfold cut it away and it popped in afterwards */
+.op-shadow { position: absolute; left: 0; top: 0; border-radius: 12px; transform-origin: 0 0; pointer-events: none;
+  box-shadow: 0 3px 6px rgba(0,0,0,.08), 0 24px 60px rgba(0,0,0,.16); }
+.op-shadow.sh-kantine { box-shadow: 0 3px 6px rgba(0,0,0,.06), 0 24px 60px rgba(0,0,0,.12); }
 .open-panel::-webkit-scrollbar { width: 0; }
 
 .op-close {
@@ -546,7 +549,8 @@ html.card-open, html.card-open body { overflow: hidden; }
 
 @media (max-width: 899px) {
   /* phone: a sheet, rounded on top, flush with the bottom, with a little handle */
-  .open-panel { border-radius: 18px 18px 0 0; padding-bottom: env(safe-area-inset-bottom); box-shadow: 0 -2px 6px rgba(0,0,0,.05), 0 -16px 40px rgba(0,0,0,.12); }
+  .open-panel { border-radius: 18px 18px 0 0; padding-bottom: env(safe-area-inset-bottom); }
+  .op-shadow, .op-shadow.sh-kantine { border-radius: 18px 18px 0 0; box-shadow: 0 -2px 6px rgba(0,0,0,.05), 0 -16px 40px rgba(0,0,0,.12); }
   .open-panel::before { content: ''; position: sticky; top: 8px; display: block; width: 36px; height: 4px; margin: 8px auto -12px; border-radius: 2px; background: currentColor; opacity: .18; z-index: 3; }
   .op-close { top: 10px; margin: 10px 12px -50px 0; }
   .op-head .line { font-size: 16px; margin-top: 14px; }
