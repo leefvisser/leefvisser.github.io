@@ -659,3 +659,11 @@ svg.route { display: block; width: 100%; height: auto; font-family: 'Inter Tight
   transition: opacity .3s var(--ease), background .3s var(--ease); }
 .open-cue svg { width: 14px; height: 14px; }
 .slot:hover .open-cue, .deck .card:hover .open-cue { opacity: 1; background: color-mix(in srgb, currentColor 15%, transparent); }
+
+/* mobile: the dock sits at the same height on every page (14 Dec, Dennis: it jumped 96px between Home and About).
+   Home keeps it in the flow with 96px under it for Safari's toolbar, so About lifts its fixed dock by the same amount. */
+@media (max-width: 899px) {
+  body:not(.home) .bar { padding-bottom: calc(max(16px, env(safe-area-inset-bottom)) + 96px); padding-top: 8px;
+    background: linear-gradient(to top, var(--bg) 70%, rgba(247,245,240,0)); }
+  body:not(.home) { padding-bottom: 200px; }
+}

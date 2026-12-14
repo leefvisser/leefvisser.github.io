@@ -399,6 +399,20 @@ function arrive() {
 }
 
 // leaving: gather the table (home) or fade the page (about), lay the cover card on top, go
+// a link to the page you're already on: no reload. Scrolled down? Glide back to the top (14 Dec, Dennis)
+function samePage() {
+  const here = document.body.classList.contains('home') ? 'home' : 'about';
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href]');
+    if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.target === '_blank') return;
+    const href = a.getAttribute('href');
+    if (href.includes('#') || pageOf(href) !== here) return;
+    e.preventDefault();
+    if (window.scrollY > 0) window.scrollTo({ top: 0, behavior: REDUCED ? 'auto' : 'smooth' });
+  });
+}
+samePage();
+
 function transitions() {
   if (REDUCED) return;
   document.addEventListener('click', (e) => {
