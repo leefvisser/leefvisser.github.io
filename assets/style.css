@@ -647,13 +647,11 @@ svg.route { display: block; width: 100%; height: auto; font-family: 'Inter Tight
 }
 
 /* 'open' cue (14 Dec, feedback Ugo): it wasn't clear you can click a card. A soft round button with an arrow, top right,
-   in the card's own colour; on hover it fills up a bit and the arrow nudges along. Always visible, so it works on a phone too.
+   in the card's own colour; on hover it fills up a bit. The arrow itself doesn't move (Leef found that ugly). Always visible, so it works on a phone too.
    The word 'open' stays in the markup for later, but is hidden (font-size 0): Leef liked the round one best (variant A). */
 .meta-r { display: flex; align-items: flex-start; gap: 10px; }
 .open-cue { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 999px;
   font-size: 0; background: color-mix(in srgb, currentColor 9%, transparent); opacity: .85;
   transition: opacity .3s var(--ease), background .3s var(--ease); }
-.open-cue svg { width: 14px; height: 14px; transition: transform .3s var(--ease); }
+.open-cue svg { width: 14px; height: 14px; }
 .slot:hover .open-cue, .deck .card:hover .open-cue { opacity: 1; background: color-mix(in srgb, currentColor 15%, transparent); }
-.slot:hover .open-cue svg, .deck .card:hover .open-cue svg { transform: translateX(2px); }
-.slot.dragging .open-cue svg { transform: none; }
