@@ -19,11 +19,13 @@ const ALL_CARDS = [
     nl: { label: 'Product design bij Funda', line: "waar ik het grootste deel van m'n week ben" }, href: '#funda', x: 64, y: 40, tx: 64, ty: 40, r: 0 },
   { id: 'kijkenbij', status: 'in progress', skin: 'kijkenbij', pill: 'website', title: 'Kijken bij<br><i>Machteld</i>', mark: 'assets/cards/kijkenbij-beeldmerk.png',
     label: 'Kijken bij Machteld, website', line: "my best friend's glasses shop for kids",
-    nl: { line: "de kinderbrillenwinkel van m'n beste vriendin" }, href: '#kijkenbij', x: 938, y: 64, tx: 956, ty: 40, r: 3 },
+    nl: { line: "de kinderbrillenwinkel van m'n beste vriendin" }, href: '#kijkenbij', x: 938, y: 64, tx: 956, ty: 40, r: 3,
+    hidden: true }, // off the table (14 Dec) until Machteld says yes; remove `hidden` to put it back
   { id: 'kantine', status: 'sketch', skin: 'kantine', pill: 'website', title: 'Nieuwe<br>Kantine', logo: 'assets/cards/nieuwe-kantine-logo.png',
     label: 'Nieuwe Kantine, website, not started yet', line: "my friends' vegan restaurant, aka my Thursday nights",
     nl: { label: 'Nieuwe Kantine, website, nog niet begonnen', line: "het vegan restaurant van vrienden, oftewel m'n donderdagavond" }, href: '#kantine', x: 92, y: 612, tx: 64, ty: 600, r: 1.5,
-    three: { x: 510, y: 612, tx: 510, ty: 600 } }, // while Hopeloos op zoek is hidden: centred at the bottom instead of alone in a corner
+    three: { x: 510, y: 612, tx: 510, ty: 600 },  // while Hopeloos op zoek is hidden: centred at the bottom instead of alone in a corner
+    hidden: true }, // off the table (14 Dec) until Amy and Jeremy say yes; remove `hidden` to put it back
   { id: 'hoz', status: 'in progress', skin: 'hoz', pill: 'writing', title: 'Hopeloos<br>op zoek',
     label: 'Hopeloos op zoek, writing on Instagram', line: 'where I write things down instead of saying them · Instagram ↗',
     nl: { label: 'Hopeloos op zoek, schrijven op Instagram', line: 'waar ik dingen opschrijf in plaats van ze te zeggen · Instagram ↗' }, hoz: true, href: 'https://www.instagram.com/hopeloosopzoek/', external: true, x: 930, y: 596, tx: 956, ty: 600, r: -1.5,
@@ -1106,7 +1108,7 @@ function openCards() {
   }
 
   function open(id, opts = {}) {
-    if (!PAGES[id] || busy) return;
+    if (!PAGES[id] || !card(id) || busy) return; // a hidden card's page doesn't open either, not even via #kijkenbij
     if (current) { hideSrc(current, false); }
     current = id;
     lastFocus = document.activeElement;
