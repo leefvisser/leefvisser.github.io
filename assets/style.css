@@ -122,7 +122,7 @@ h1:hover .pin { transform: rotate(-8deg) scale(1.05); }
 
 .slot {
   position: absolute; left: 0; top: 0; width: 260px;
-  touch-action: none; cursor: grab; will-change: transform;
+  touch-action: none; cursor: pointer; will-change: transform;
   transition: transform .6s var(--ease);
 }
 .slot.dragging { transition: none; cursor: grabbing; }
@@ -257,7 +257,7 @@ body.home { padding-bottom: 76px; }
 .m-home .big { margin: 8px 0 0; font-size: 29px; line-height: 1.05; font-weight: 600; letter-spacing: -0.03em; text-wrap: balance; }
 .m-home .count { margin: 10px 0 0; font-size: 13px; color: var(--muted); }
 .deck { --dh: min(420px, calc(100dvh - 424px)); position: relative; height: var(--dh); margin-top: 18px; }
-.deck .slot { left: 50%; width: 290px; margin-left: -145px; cursor: grab; transition: transform .4s var(--ease); }
+.deck .slot { left: 50%; width: 290px; margin-left: -145px; cursor: pointer; transition: transform .4s var(--ease); }
 .deck .card { height: calc(var(--dh) - 40px); min-height: 200px; padding: 28px 28px 24px; border-radius: 10px; }
 .deck .ttl { font-size: 48px; }
 .deck .art { flex: 1; height: auto; max-height: 110px; min-height: 60px; }
@@ -645,3 +645,15 @@ svg.route { display: block; width: 100%; height: auto; font-family: 'Inter Tight
   .op-split figure { max-width: 300px; }
   .skin-funda .op-h { font-size: 24px; }
 }
+
+/* 'open' cue (14 Dec, feedback Ugo): it wasn't clear you can click a card. A quiet 'open →' top right,
+   in the card's own colour; on hover the arrow nudges along. Always visible, so it works on a phone too. */
+.meta-r { display: flex; align-items: flex-start; gap: 10px; }
+.open-cue { display: inline-flex; align-items: center; gap: 4px; padding: 3px 4px 3px 9px; border-radius: 999px;
+  font: 600 11px/1.3 'Inter Tight', sans-serif; letter-spacing: 0; text-transform: lowercase;
+  box-shadow: inset 0 0 0 1px currentColor; opacity: .55; transition: opacity .3s var(--ease), background .3s var(--ease); }
+.open-cue svg { width: 13px; height: 13px; transition: transform .3s var(--ease); }
+.slot:hover .open-cue, .deck .card:hover .open-cue { opacity: 1; }
+.slot:hover .open-cue svg, .deck .card:hover .open-cue svg { transform: translateX(3px); }
+.slot.dragging .open-cue svg { transform: none; }
+.deck .open-cue { opacity: .7; }

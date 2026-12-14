@@ -70,9 +70,10 @@ const NL = {
   'intro.small': 'Ik ben Levi, product designer bij Funda. Daar ontwerp ik voor anderen,|dit maak ik daarbuiten:',
   'intro.big': 'dingen voor vrienden,|dingen voor mezelf, en dingen|die *eigenlijk* klein zouden blijven.',
   'projects': 'Projecten',
-  'swipe': 'swipe →',
+  'swipe': 'tik om te openen · swipe →',
+  'open.cue': 'open',
   'byday': 'Overdag product designer bij Funda',
-  'drag': 'Schuif de kaarten maar rond. Ik ruim later wel op (niet)',
+  'drag': 'Klik op een kaart om hem te openen, of schuif ze rond. Ik ruim later wel op (niet)',
   'nav': 'Menu',
   'nav.home': 'Home',
   'nav.about': 'Over mij',
@@ -222,6 +223,7 @@ const GRAIN = '<span class="grain" aria-hidden="true"></span>'; // {id} kept for
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 
+// 'open' cue on every card with a page (14 Dec): Ugo didn't see you could click a card. External cards (Instagram) already say ↗ in their line.
 function cardHTML(c, uid) {
   const tx = LANG === 'nl' && c.nl ? { ...c, ...c.nl } : c;
   const cls = ['card', c.straight ? 'straight' : '', 'skin-' + c.skin, 's-' + c.status.replace(' ', '-'), c.hoz ? 'ethereal' : ''].join(' ');
@@ -229,7 +231,7 @@ function cardHTML(c, uid) {
   const ext = c.external ? ' target="_blank" rel="noopener"' : '';
   return `<a class="${cls}" href="${c.href}" data-id="${c.id}"${ext} draggable="false" aria-label="${tx.label}${tx.line ? '. ' + tx.line.replace(' · Instagram ↗', '') : ''}">
     ${c.hoz ? GRAIN : ''}
-    <div class="meta"><span class="pill">${LANG === 'nl' ? (PILL_NL[c.pill] || c.pill) : c.pill}</span>${c.mark ? `<img class="mark" src="${c.mark}" alt="" draggable="false">` : ''}</div>
+    <div class="meta"><span class="pill">${LANG === 'nl' ? (PILL_NL[c.pill] || c.pill) : c.pill}</span><span class="meta-r">${c.external ? '' : `<span class="open-cue" aria-hidden="true">${t('open.cue', 'open')}<svg viewBox="0 0 16 16"><path d="M4 8h8M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>`}${c.mark ? `<img class="mark" src="${c.mark}" alt="" draggable="false">` : ''}</span></div>
     <div aria-hidden="true">${c.logo ? `<img class="logo" src="${c.logo}" alt="" draggable="false">` : `<div class="ttl">${tx.title}</div>`}${tx.line ? `<div class="line">${tx.line}</div>` : ''}</div>
   </a>`;
 }
@@ -727,10 +729,10 @@ function deck() {
 // ---------- open cards: a card unfolds on the table (13 Dec) ----------
 // Nothing leaves the table: the rest dims, the card you picked up grows into a page. Esc, the cross or a click next to it puts it back.
 // #funda, #kijkenbij and #kantine open straight away, so a link can land on an open card.
-// Numbers (2027 / 00x) are provisional. Hopeloos op zoek has no page, its card still goes to Instagram.
+// 'since' = the year I started on it, shown above the text with the status. Hopeloos op zoek has no page, its card still goes to Instagram.
 const PAGES = {
   funda: {
-    num: '2027 / 002',
+    since: 2024,
     case: true, // editorial layout (13 Dec): wide panel, text and pictures take turns. Still no cases, just more room.
     blocks: [
       { lede: "This is where I spend most of my week.", nl: "Hier ben ik het grootste deel van m'n week." },
@@ -763,7 +765,7 @@ const PAGES = {
     link: { href: 'https://www.funda.nl', label: 'funda.nl ↗' }
   },
   kijkenbij: {
-    num: '2027 / 003',
+    since: 2026,
     body: [
       "My best friend Machteld took over a glasses shop for kids in Arnhem this autumn. She knows everything about eyes, I know a bit about websites. So: deal.",
       "I do the brand, the website and the marketing, she decides. Designing for a one-woman shop is a whole different game than Funda: everything has to work for someone who's an optician and an entrepreneur at the same time.",
@@ -782,7 +784,7 @@ const PAGES = {
     link: { href: 'https://kijken-bij.nl', label: 'kijken-bij.nl ↗' }
   },
   kantine: {
-    num: '2027 / 004',
+    since: 2026,
     body: [
       "A small vegan canteen in Arnhem, run by friends of mine. Different menu every week, made for sharing. Also known as my Thursday nights.",
       "Their current site has everything, you just have to dig for it. So I sketched them a new one: the menu is the homepage, booking is one button, and the people behind it get to be up front.",
@@ -1054,7 +1056,7 @@ function openCards() {
         <div>${c.logo ? `<img class="logo" src="${c.logo}" alt="${tx.label}" draggable="false">` : `<h2 class="ttl">${tx.title}</h2>`}<p class="line">${tx.line}</p></div>
       </header>
       <div class="op-body">
-        <p class="op-num">${p.num} · ${status}</p>
+        <p class="op-num">${LANG === 'nl' ? 'sinds' : 'since'} ${p.since} · ${status}</p>
         ${body}${figs}${link}
       </div>`;
     $('.op-close', panel).addEventListener('click', () => close());
