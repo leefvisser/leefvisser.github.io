@@ -34,6 +34,17 @@ const ALL_CARDS = [
 // With three cards on the table a card can carry `three` for a better spot; once all four are back it uses its normal one.
 const CARDS = ALL_CARDS.filter((c) => !c.hidden).map((c, _, list) => (list.length === 3 && c.three ? { ...c, ...c.three } : c));
 
+// Things on the table that aren't projects (15 Dec, from annakurilets.com). Each one keeps the spot of a hidden card warm:
+// it lies there only while that card is `hidden`, so once the card comes back, the thing quietly leaves the table.
+// Desktop only. Draggable like the cards, no click.
+const THINGS = [
+  { id: 'ticket', keeps: 'kijkenbij', x: 990, y: 92, tx: 990, ty: 70, r: -5, w: 228,
+    svg: (nl) => `<svg viewBox="-4 -6 228 112" aria-hidden="true"><path d="M10 6 H210 a4 4 0 0 1 4 4 V40 a10 10 0 0 0 0 20 V90 a4 4 0 0 1 -4 4 H10 a4 4 0 0 1 -4 -4 V60 a10 10 0 0 0 0 -20 V10 a4 4 0 0 1 4 -4 Z" fill="#C9B8FF" stroke="#fff" stroke-width="6" stroke-linejoin="round"/><line x1="168" y1="14" x2="168" y2="86" stroke="#17130F" stroke-opacity=".5" stroke-width="2" stroke-dasharray="3 5"/><text x="24" y="34" font-family="'Inter Tight',sans-serif" font-weight="700" font-size="11" letter-spacing="2" fill="#17130F">ADMIT ONE</text><text x="24" y="62" font-family="'EB Garamond',Georgia,serif" font-style="italic" font-size="22" fill="#17130F">${nl ? 'Rij F, stoel 12' : 'Row F, seat 12'}</text><text x="24" y="80" font-family="'Inter Tight',sans-serif" font-size="11" fill="#17130F">${nl ? 'zing mee, sorry' : 'will sing along, sorry'}</text><text transform="translate(193 50) rotate(-90)" text-anchor="middle" font-family="'Inter Tight',sans-serif" font-weight="700" font-size="12" letter-spacing="2" fill="#17130F">ACT II</text></svg>` },
+  { id: 'battery', keeps: 'hoz', x: 1010, y: 650, tx: 1010, ty: 640, r: 4, w: 170,
+    // the battery from the opening, charged and put down
+    svg: () => BATTERY_SVG.replace('width="8" fill="#FF5A1F"', 'width="130" fill="#A7E3B2"').replace('>3%<', '>100%<') }
+].filter((th) => !CARDS.some((c) => c.id === th.keeps));
+
 
 
 const STICKER = [
@@ -246,10 +257,33 @@ function clock() {
   const el = $('.clock');
   if (!el) return;
   const tick = () => {
-    el.textContent = new Date().toLocaleTimeString('nl-NL', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Amsterdam' }) + ' in Amsterdam';
+    const now = new Date();
+    const time = now.toLocaleTimeString('nl-NL', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Amsterdam' });
+    const nl = LANG === 'nl';
+    el.innerHTML = `${time} in Amsterdam<span class="clock-line"> · ${nowLine(now, nl)}</span>`;
   };
   tick();
   setInterval(tick, 15000);
+  langHooks.push(tick);
+}
+
+// what I'm probably doing right now (15 Dec, from dayeon.design: the live clock, but about me). Amsterdam time.
+const NOW_LINES = [
+  // [days (0 = Sunday), from hour, until hour, EN, NL]; first match wins
+  [[0, 1, 2, 3, 4, 5, 6], 0, 7, 'asleep (hopefully)', 'slaap (hopelijk)'],
+  [[0, 1, 2, 3, 4, 5, 6], 23, 24, 'should be asleep by now', 'zou eigenlijk moeten slapen'],
+  [[1, 2, 3, 4, 5], 7, 9, 'coffee first', 'eerst koffie'],
+  [[1, 2, 3, 4, 5], 9, 18, 'probably in Figma', 'waarschijnlijk in Figma'],
+  [[4], 18, 23, 'probably eating', 'waarschijnlijk aan het eten'],
+  [[0, 6], 7, 18, 'probably at the piano', 'waarschijnlijk achter de piano'],
+  [[0, 1, 2, 3, 4, 5, 6], 0, 24, 'probably making something', 'waarschijnlijk iets aan het maken']
+];
+function nowLine(date, nl) {
+  const parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Amsterdam', weekday: 'short', hour: 'numeric', hourCycle: 'h23' }).formatToParts(date);
+  const day = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(parts.find((x) => x.type === 'weekday').value);
+  const hour = parseInt(parts.find((x) => x.type === 'hour').value, 10);
+  const row = NOW_LINES.find(([days, from, until]) => days.includes(day) && hour >= from && hour < until);
+  return nl ? row[4] : row[3];
 }
 
 // ---------- words: split into spans with a small stagger ----------
@@ -478,6 +512,16 @@ function table() {
     stage.appendChild(slot);
     drag(slot, c);
   });
+  const thingHTML = (th) => `<div class="thing" style="width:${th.w}px">${th.svg(LANG === 'nl')}</div>`;
+  THINGS.forEach((th) => {
+    pos[th.id] = { x: th.x, y: th.y, r: th.r };
+    const slot = document.createElement('div');
+    slot.className = 'slot thing-slot';
+    slot.dataset.id = th.id;
+    slot.innerHTML = `<div class="thing-in"><div class="tilt">${thingHTML(th)}</div></div>`;
+    stage.appendChild(slot);
+    drag(slot, th);
+  });
 
   function place(c) {
     const slot = $(`.slot[data-id="${c.id}"]`, stage);
@@ -487,7 +531,7 @@ function table() {
     slot.style.transform = `translate(${p.x}px, ${p.y}px)`;
     $('.tilt', slot).style.transform = slot.classList.contains('dragging') ? 'scale(1.03)' : `rotate(${p.r}deg)`;
   }
-  const placeAll = () => CARDS.forEach(place);
+  const placeAll = () => [...CARDS, ...THINGS].forEach(place);
   placeAll();
 
   // ---- opening and page transitions on the table ----
@@ -654,6 +698,7 @@ function table() {
   tidyLabel();
   langHooks.push(() => {
     CARDS.forEach((c, i) => { $(`.slot[data-id="${c.id}"] .tilt`, stage).innerHTML = cardHTML(c, 'd' + i); });
+    THINGS.forEach((th) => { $(`.slot[data-id="${th.id}"] .tilt`, stage).innerHTML = thingHTML(th); });
     tidyLabel();
     stickerText();
   });
@@ -688,6 +733,8 @@ function deck() {
   const rots = [0, 1.5, -1.2, 0.8];
   let idx = 0;
   const pager = $('.pager .pos');
+  // one card: nothing to swipe, so no '(1/1) · swipe →' (15 Dec). Comes back by itself once there are two.
+  if (n < 2 && $('.pager')) $('.pager').style.display = 'none';
 
   // up to four slots, back to front (one per card, so nothing shows twice)
   const depth = Math.min(4, n);

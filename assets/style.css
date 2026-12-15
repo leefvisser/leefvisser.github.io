@@ -402,12 +402,6 @@ body.leaving .top, body.leaving .intro, body.leaving .sticker-pos, body.leaving 
 
 /* ---------- mobile home: intro on top, one big card filling the rest, pager right under it ---------- */
 @media (max-width: 899px) {
-  /* iOS Safari (13 Dec): 100dvh and position:fixed both run on under the floating toolbar,
-     so first the pager, then the dock disappeared behind it. 100svh is the height with every
-     browser bar showing, so the page (and the dock at its end) stops above Safari's toolbar. */
-  body.home { position: relative; height: 100vh; height: 100svh; padding-bottom: 0; }
-  /* the dock sits in the flow under the deck, so the pager can never slide behind it */
-  body.home .bar { position: relative; flex: none; padding-top: 8px; padding-bottom: max(16px, env(safe-area-inset-bottom)); background: none; }
   .m-home { display: flex; flex-direction: column; flex: 1; min-height: 0; padding: 0 20px 6px; }
   .m-home .small { margin: 20px 0 0; font-size: 15px; line-height: 1.45; }
   .m-home .big { margin: 10px 0 24px; font-size: 30px; line-height: 1.12; }
@@ -419,11 +413,6 @@ body.leaving .top, body.leaving .intro, body.leaving .sticker-pos, body.leaving 
   .deck .ttl { font-size: clamp(40px, 12.5vw, 56px); }
   .deck .line { font-size: 15px; margin-top: 18px; }
   .pager { margin-top: 10px; margin-bottom: auto; }
-  /* iOS 26 Safari (13 Dec, round 2): the floating toolbar covers the bottom even with 100svh,
-     and no CSS unit knows how tall it is. So home may scroll a little on a phone: there is always
-     some room under the dock, scrolling shrinks Safari's toolbar, and the dock comes up above it. */
-  body.home { height: auto; min-height: 100vh; min-height: 100svh; overflow: visible; }
-  body.home::after { content: ''; display: block; flex: none; height: 96px; }
   .deck { flex: 1 0 auto; height: 360px; min-height: 280px; max-height: 400px; }
   .deck .slot { touch-action: pan-y; } /* sideways is still a swipe, up and down scrolls the page */
 }
@@ -662,13 +651,6 @@ svg.route { display: block; width: 100%; height: auto; font-family: 'Inter Tight
 .open-cue svg { width: 14px; height: 14px; }
 .slot:hover .open-cue, .deck .card:hover .open-cue { opacity: 1; background: color-mix(in srgb, currentColor 15%, transparent); }
 
-/* mobile, pages other than Home: a fixed dock just above the bottom of the viewport.
-   15 Dec: the 96px lift from 14 Dec came on top of what iOS 26 Safari already does (its viewport ends at the toolbar),
-   so on About the dock floated in the middle of the text. No lift any more; only the dock, no background behind it. */
-@media (max-width: 899px) {
-  body:not(.home) .bar { bottom: max(16px, env(safe-area-inset-bottom)); padding-top: 8px; padding-bottom: 0; background: none; }
-  body:not(.home) { padding-bottom: 120px; }
-}
 
 /* ---------- a case's own page (15 Dec): the open card, but as a page you can share and find ----------
    Same width as the card on the table (max 1040px), it scrolls with the page instead of inside itself */
@@ -684,4 +666,32 @@ main.case { width: 100%; padding: 24px 32px 0; }
   /* the card's colour runs on under the dock, instead of stopping above it */
   body[data-page] { padding-bottom: 0; }
   .open-panel.as-page { padding-bottom: calc(200px + env(safe-area-inset-bottom)); }
+}
+
+/* things on the table that aren't projects (15 Dec): a ticket, the battery. Sticker-white edge, same lift as a card */
+.thing-slot { cursor: grab; z-index: 0; }
+.thing-slot.dragging { cursor: grabbing; }
+.thing-in { animation: slap .5s var(--ease) both; animation-delay: .9s; }
+.thing { user-select: none; filter: drop-shadow(0 3px 5px rgba(23,19,15,.16)); transition: transform .3s var(--ease), filter .3s var(--ease); }
+.thing svg { display: block; width: 100%; height: auto; overflow: visible; }
+.thing-slot:hover .thing { transform: translateY(-3px); filter: drop-shadow(0 8px 14px rgba(23,19,15,.18)); }
+.thing-slot.dragging .thing { filter: drop-shadow(0 12px 20px rgba(23,19,15,.22)); }
+body.hold .thing-in { animation-play-state: paused; }
+body.leaving .thing-in { animation: out .18s var(--ease) 0s forwards !important; pointer-events: none; }
+
+/* the line next to the clock: what I'm probably doing now. Only where the header has room */
+.clock-line { color: var(--muted); }
+@media (max-width: 1180px) { .clock-line { display: none; } }
+
+/* ---------- mobile dock, once and for all (15 Dec) ----------
+   Before: on Home the dock sat in the flow under the deck (scrolled along, sometimes below the fold),
+   on every other page it was fixed 16px above the bottom. So it jumped between pages and moved while you scrolled Home.
+   Now one rule for every page: fixed, same spot, nothing behind it. The page always leaves room for it.
+   The only movement left is Safari itself: when its toolbar shrinks while scrolling, the dock rides along with it. */
+@media (max-width: 899px) {
+  .bar, body.home .bar { position: fixed; left: 0; right: 0; bottom: max(16px, env(safe-area-inset-bottom));
+    padding: 0 16px; background: none; animation: none; }
+  body, body.home { height: auto; min-height: 100vh; overflow: visible; padding-bottom: calc(56px + 16px + 32px + env(safe-area-inset-bottom)); }
+  body[data-page] { padding-bottom: 0; } /* a case page: the card's colour runs on under the dock, it has its own room at the end */
+  .deck { flex: none; height: clamp(280px, 52vh, 400px); min-height: 0; max-height: none; }
 }
