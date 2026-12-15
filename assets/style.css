@@ -364,6 +364,8 @@ body.hold .fade, body.hold .word, body.hold .sel-box, body.hold .sel-me, body.ho
 
 main.about { transition: opacity .3s var(--ease); }
 body.hold main.about { opacity: 0; }
+main.case { transition: opacity .3s var(--ease); }
+body.hold main.case { opacity: 0; }
 
 /* the card that lies on the table between pages */
 .k-cover { background: var(--ink); color: var(--cream); }
@@ -379,7 +381,7 @@ body.hold main.about { opacity: 0; }
 
 /* leaving a page: the text steps aside, the dock stays */
 @keyframes out { to { opacity: 0; } }
-body.leaving .top, body.leaving .intro, body.leaving .sticker-pos, body.leaving .m-home, body.leaving main.about {
+body.leaving .top, body.leaving .intro, body.leaving .sticker-pos, body.leaving .m-home, body.leaving main.about, body.leaving main.case {
   animation: out .18s var(--ease) 0s forwards !important; pointer-events: none;
 }
 
@@ -666,4 +668,20 @@ svg.route { display: block; width: 100%; height: auto; font-family: 'Inter Tight
   /* only the dock is lifted, not the background: the text stays readable underneath it (14 Dec, round 2) */
   body:not(.home) .bar { bottom: calc(96px + max(16px, env(safe-area-inset-bottom))); padding-top: 8px; padding-bottom: 0; background: none; }
   body:not(.home) { padding-bottom: 200px; }
+}
+
+/* ---------- a case's own page (15 Dec): the open card, but as a page you can share and find ----------
+   Same width as the card on the table (max 1040px), it scrolls with the page instead of inside itself */
+main.case { width: 100%; padding: 24px 32px 0; }
+.open-panel.as-page { position: relative; left: auto; top: auto; width: 100%; max-width: 1040px; margin: 0 auto 40px; overflow: visible;
+  box-shadow: 0 0 0 1px var(--edge, transparent), 0 3px 6px rgba(0,0,0,.08), 0 24px 60px rgba(0,0,0,.16); }
+.open-panel.as-page.skin-kantine { box-shadow: 0 0 0 1px var(--edge), 0 3px 6px rgba(0,0,0,.06), 0 24px 60px rgba(0,0,0,.12); }
+.op-logo-h { margin: 0; line-height: 0; }
+@media (max-width: 899px) {
+  main.case { padding: 16px 0 0; }
+  .open-panel.as-page { margin-bottom: 0; border-radius: 18px 18px 0 0; }
+  .open-panel.as-page::before { display: none; } /* no handle: you don't pull a page down */
+  /* the card's colour runs on under the dock, instead of stopping above it */
+  body[data-page] { padding-bottom: 0; }
+  .open-panel.as-page { padding-bottom: calc(200px + env(safe-area-inset-bottom)); }
 }

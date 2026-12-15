@@ -19,11 +19,11 @@ const ALL_CARDS = [
     nl: { label: 'Product design bij Funda', line: "waar ik het grootste deel van m'n week ben" }, href: '#funda', x: 64, y: 40, tx: 64, ty: 40, r: 0 },
   { id: 'kijkenbij', status: 'in progress', skin: 'kijkenbij', pill: 'website', title: 'Kijken bij<br><i>Machteld</i>', mark: 'assets/cards/kijkenbij-beeldmerk.png',
     label: 'Kijken bij Machteld, website', line: "my best friend's glasses shop for kids",
-    nl: { line: "de kinderbrillenwinkel van m'n beste vriendin" }, href: '#kijkenbij', x: 938, y: 64, tx: 956, ty: 40, r: 3,
+    nl: { line: "de kinderbrillenwinkel van m'n beste vriendin" }, href: '#kijkenbij', page: 'kijken-bij', /* its own page since 15 Dec */ x: 938, y: 64, tx: 956, ty: 40, r: 3,
     hidden: true }, // off the table (14 Dec) until Machteld says yes; remove `hidden` to put it back
   { id: 'kantine', status: 'sketch', skin: 'kantine', pill: 'website', title: 'Nieuwe<br>Kantine', logo: 'assets/cards/nieuwe-kantine-logo.png',
     label: 'Nieuwe Kantine, website, not started yet', line: "my friends' vegan restaurant, aka my Thursday nights",
-    nl: { label: 'Nieuwe Kantine, website, nog niet begonnen', line: "het vegan restaurant van vrienden, oftewel m'n donderdagavond" }, href: '#kantine', x: 92, y: 612, tx: 64, ty: 600, r: 1.5,
+    nl: { label: 'Nieuwe Kantine, website, nog niet begonnen', line: "het vegan restaurant van vrienden, oftewel m'n donderdagavond" }, href: '#kantine', page: 'nieuwe-kantine', /* its own page since 15 Dec */ x: 92, y: 612, tx: 64, ty: 600, r: 1.5,
     three: { x: 510, y: 612, tx: 510, ty: 600 },  // while Hopeloos op zoek is hidden: centred at the bottom instead of alone in a corner
     hidden: true }, // off the table (14 Dec) until Amy and Jeremy say yes; remove `hidden` to put it back
   { id: 'hoz', status: 'in progress', skin: 'hoz', pill: 'writing', title: 'Hopeloos<br>op zoek',
@@ -64,6 +64,11 @@ const STICKER_COLORS = [
 const NL = {
   'title.home': 'Levi Visser, dingen die ik maak',
   'title.about': 'Over mij, Levi Visser',
+  'title.kijken-bij': 'Kijken bij Machteld, Levi Visser',
+  'title.nieuwe-kantine': 'Nieuwe Kantine, Levi Visser',
+  'desc.kijken-bij': 'Een afspraak maken kon prima. Uitvinden wáár, dat was het lastige. Een website voor de kinderbrillenwinkel van mijn beste vriendin.',
+  'desc.nieuwe-kantine': 'Hun site is helemaal hen. Je moet er alleen naar zoeken. Een voorstel voor de website van een vegan kantine in Arnhem.',
+  'back.table': 'Terug naar tafel',
   'desc': 'Levi Visser, product designer bij Funda. Dingen voor vrienden, dingen voor mezelf, en dingen die eigenlijk klein zouden blijven.',
   'desc.about': 'Over Levi, of gewoon Leef: product designer bij Funda, thuis achter de piano, en hoe ik hier terecht ben gekomen.',
   'nick': 'of gewoon Leef',
@@ -229,7 +234,7 @@ function cardHTML(c, uid) {
   const cls = ['card', c.straight ? 'straight' : '', 'skin-' + c.skin, 's-' + c.status.replace(' ', '-'), c.hoz ? 'ethereal' : ''].join(' ');
   // status is not shown on the card (Levi, 12 Dec); it still sets the look via the s-<status> class
   const ext = c.external ? ' target="_blank" rel="noopener"' : '';
-  return `<a class="${cls}" href="${c.href}" data-id="${c.id}"${ext} draggable="false" aria-label="${tx.label}${tx.line ? '. ' + tx.line.replace(' · Instagram ↗', '') : ''}">
+  return `<a class="${cls}" href="${c.page ? pageHref(c.page) : c.href}" data-id="${c.id}"${ext} draggable="false" aria-label="${tx.label}${tx.line ? '. ' + tx.line.replace(' · Instagram ↗', '') : ''}">
     ${c.hoz ? GRAIN : ''}
     <div class="meta"><span class="pill">${LANG === 'nl' ? (PILL_NL[c.pill] || c.pill) : c.pill}</span><span class="meta-r">${c.external ? '' : `<span class="open-cue" aria-hidden="true">${t('open.cue', 'open')}<svg viewBox="0 0 16 16"><path d="M4 8h8M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>`}${c.mark ? `<img class="mark" src="${c.mark}" alt="" draggable="false">` : ''}</span></div>
     <div aria-hidden="true">${c.logo ? `<img class="logo" src="${c.logo}" alt="" draggable="false">` : `<div class="ttl">${tx.title}</div>`}${tx.line ? `<div class="line">${tx.line}</div>` : ''}</div>
@@ -401,7 +406,7 @@ function arrive() {
 // leaving: gather the table (home) or fade the page (about), lay the cover card on top, go
 // a link to the page you're already on: no reload. Scrolled down? Glide back to the top (14 Dec, Dennis)
 function samePage() {
-  const here = document.body.classList.contains('home') ? 'home' : 'about';
+  const here = document.body.classList.contains('home') ? 'home' : (document.body.dataset.page || 'about');
   document.addEventListener('click', (e) => {
     const a = e.target.closest('a[href]');
     if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.target === '_blank') return;
@@ -1024,26 +1029,8 @@ Object.assign(PAGES.kantine, {
   ]
 });
 
-function openCards() {
-  const layer = document.createElement('div');
-  layer.className = 'open-layer';
-  layer.hidden = true;
-  layer.innerHTML = '<div class="open-dim"></div><div class="op-shadow" aria-hidden="true"></div><div class="open-panel" role="dialog" aria-modal="true" tabindex="-1"></div>';
-  document.body.appendChild(layer);
-  const dim = $('.open-dim', layer), panel = $('.open-panel', layer), shadow = $('.op-shadow', layer);
-  // the shadow lives on its own layer behind the panel (14 Dec): the panel's clip-path during the unfold
-  // would cut a shadow on the panel itself away, and then it popped in at the end
-  const syncShadow = () => Object.assign(shadow.style, { left: panel.style.left, top: panel.style.top, width: panel.offsetWidth + 'px', height: panel.offsetHeight + 'px' });
-  if (window.ResizeObserver) new ResizeObserver(() => { if (current && !busy) syncShadow(); }).observe(panel);
-  let current = null, lastFocus = null, pushed = false, busy = false;
-
-  const card = (id) => CARDS.find((c) => c.id === id);
-  // the card on screen right now (table on desktop, stack on mobile)
-  const onScreen = (id) => $$(`a.card[data-id="${id}"]`).find((a) => { const r = a.getBoundingClientRect(); return r.width > 0 && r.height > 0; });
-  const hideSrc = (id, on) => { const a = onScreen(id); if (a) a.style.visibility = on ? 'hidden' : ''; };
-
-  function render(id) {
-    const c = card(id), p = PAGES[id];
+// what an open card looks like inside: used by the card on the table and by a case's own page (15 Dec)
+function panelParts(c, p, id, asPage = false) {
     const tx = LANG === 'nl' && c.nl ? { ...c, ...c.nl } : c;
     const nl = LANG === 'nl';
     const figHTML = (b) => `<div class="op-figs ${b.figs}">${b.images.map((im) => `<figure><img src="${im.src}" alt="${nl ? im.nlAlt : im.alt}" loading="lazy" draggable="false"><figcaption>${nl ? im.nlCap : im.cap}</figcaption></figure>`).join('')}</div>`;
@@ -1065,19 +1052,43 @@ function openCards() {
     const status = LANG === 'nl' ? (STATUS_NL[c.status] || c.status) : c.status;
     const figs = p.images && !p.blocks ? `<div class="op-figs ${p.figs}">${p.images.map((im) => `<figure><img src="${im.src}" alt="${LANG === 'nl' ? im.nlAlt : im.alt}" loading="lazy" draggable="false"><figcaption>${LANG === 'nl' ? im.nlCap : im.cap}</figcaption></figure>`).join('')}</div>` : '';
     const link = p.link ? `<a class="op-link" href="${p.link.href}" target="_blank" rel="noopener">${p.link.label}</a>` : '';
-    shadow.className = `op-shadow sh-${c.skin}`;
-    panel.className = `open-panel skin-${c.skin} s-${c.status.replace(' ', '-')}${p.case ? ' is-case' : ''}`;
-    panel.setAttribute('aria-label', tx.label);
-    panel.innerHTML = `
+    const cls = `open-panel skin-${c.skin} s-${c.status.replace(' ', '-')}${p.case ? ' is-case' : ''}`;
+    return { cls, label: tx.label, html: `
       <button class="op-close" type="button" aria-label="${t('close', 'Close')}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
       <header class="op-head">
         <div class="meta"><span class="pill">${LANG === 'nl' ? (PILL_NL[c.pill] || c.pill) : c.pill}</span>${c.mark ? `<img class="mark" src="${c.mark}" alt="" draggable="false">` : ''}</div>
-        <div>${c.logo ? `<img class="logo" src="${c.logo}" alt="${tx.label}" draggable="false">` : `<h2 class="ttl">${tx.title}</h2>`}<p class="line">${tx.line}</p></div>
+        <div>${c.logo ? (asPage ? `<h1 class="op-logo-h"><img class="logo" src="${c.logo}" alt="${tx.label}" draggable="false"></h1>` : `<img class="logo" src="${c.logo}" alt="${tx.label}" draggable="false">`) : `<${asPage ? 'h1' : 'h2'} class="ttl">${tx.title}</${asPage ? 'h1' : 'h2'}>`}<p class="line">${tx.line}</p></div>
       </header>
       <div class="op-body">
         <p class="op-num">${LANG === 'nl' ? 'sinds' : 'since'} ${p.since} · ${status}</p>
         ${body}${figs}${link}
-      </div>`;
+      </div>` };
+}
+
+function openCards() {
+  const layer = document.createElement('div');
+  layer.className = 'open-layer';
+  layer.hidden = true;
+  layer.innerHTML = '<div class="open-dim"></div><div class="op-shadow" aria-hidden="true"></div><div class="open-panel" role="dialog" aria-modal="true" tabindex="-1"></div>';
+  document.body.appendChild(layer);
+  const dim = $('.open-dim', layer), panel = $('.open-panel', layer), shadow = $('.op-shadow', layer);
+  // the shadow lives on its own layer behind the panel (14 Dec): the panel's clip-path during the unfold
+  // would cut a shadow on the panel itself away, and then it popped in at the end
+  const syncShadow = () => Object.assign(shadow.style, { left: panel.style.left, top: panel.style.top, width: panel.offsetWidth + 'px', height: panel.offsetHeight + 'px' });
+  if (window.ResizeObserver) new ResizeObserver(() => { if (current && !busy) syncShadow(); }).observe(panel);
+  let current = null, lastFocus = null, pushed = false, busy = false;
+
+  const card = (id) => CARDS.find((c) => c.id === id);
+  // the card on screen right now (table on desktop, stack on mobile)
+  const onScreen = (id) => $$(`a.card[data-id="${id}"]`).find((a) => { const r = a.getBoundingClientRect(); return r.width > 0 && r.height > 0; });
+  const hideSrc = (id, on) => { const a = onScreen(id); if (a) a.style.visibility = on ? 'hidden' : ''; };
+
+  function render(id) {
+    const c = card(id), parts = panelParts(c, PAGES[id], id);
+    shadow.className = `op-shadow sh-${c.skin}`;
+    panel.className = parts.cls;
+    panel.setAttribute('aria-label', parts.label);
+    panel.innerHTML = parts.html;
     $('.op-close', panel).addEventListener('click', () => close());
   }
 
@@ -1160,15 +1171,25 @@ function openCards() {
       inner.forEach((el) => el.animate([{ opacity: 0 }, { opacity: 0, offset: .25 }, { opacity: 1 }], { duration: 600, easing: 'cubic-bezier(.2,.7,.2,1)' }));
       shadow.animate(shadowFrames(f, to), { duration: 600, easing: 'cubic-bezier(.2,.7,.2,1)' });
       const an = panel.animate(frames(f, to), { duration: 600, easing: 'cubic-bezier(.2,.7,.2,1)' });
-      an.onfinish = an.oncancel = () => { busy = false; };
-    } else if (!REDUCED) {
-      [panel, shadow].forEach((el) => el.animate([{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }], { duration: 300, easing: 'cubic-bezier(.2,.7,.2,1)' }));
+      an.onfinish = an.oncancel = () => { busy = false; if (opts.go) leave(id); };
+    } else {
+      if (!REDUCED) [panel, shadow].forEach((el) => el.animate([{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }], { duration: 300, easing: 'cubic-bezier(.2,.7,.2,1)' }));
+      if (opts.go) leave(id, REDUCED ? 0 : 300);
     }
     panel.focus({ preventScroll: true });
     panel.scrollTop = 0;
-    if (opts.push !== false) {
+    if (opts.push !== false && !opts.go) {
       try { history.pushState({ card: id }, '', '#' + id); pushed = true; } catch (e) {}
     }
+  }
+
+  // a case has its own page (15 Dec): the card unfolds on the table first, then we go there.
+  // Home remembers the open card (#kijkenbij + caseBack), so coming back folds it up onto the table again.
+  function leave(id, wait = 0) {
+    busy = true;
+    try { sessionStorage.setItem('caseBack', id); } catch (e) {}
+    try { history.replaceState(null, '', location.pathname + location.search + '#' + id); } catch (e) {}
+    setTimeout(() => { location.href = pageHref(card(id).page) + (LANG === 'nl' ? '?lang=nl' : ''); }, wait);
   }
 
   function close(opts = {}) {
@@ -1212,7 +1233,7 @@ function openCards() {
       return;
     }
     e.preventDefault();
-    open(a.dataset.id);
+    open(a.dataset.id, { go: !!card(a.dataset.id).page });
   });
   dim.addEventListener('click', () => close());
   // phone: pull the sheet down from the top to put the card back
@@ -1245,15 +1266,75 @@ function openCards() {
   });
   window.addEventListener('popstate', () => {
     const id = location.hash.slice(1);
+    const own = ALL_CARDS.find((x) => x.id === id && x.page);
+    if (own && id !== current) { location.replace(pageHref(own.page) + location.search); return; }
     if (PAGES[id] && id !== current) open(id, { push: false });
     else if (!PAGES[id] && current) close({ fromHistory: true });
   });
   window.addEventListener('resize', () => { if (current && !busy) { target(); syncShadow(); } });
   langHooks.push(() => { if (current) { render(current); target(); syncShadow(); hideSrc(current, true); } });
 
-  // landing on #kijkenbij: the card is already open, the table is around it
+  // landing on #funda: the card is already open, the table is around it.
+  // #kijkenbij and #kantine: back from their own page, the card lies open and folds back onto the table.
+  // An old link to #kijkenbij (from before 15 Dec) goes straight to the page.
   const start = location.hash.slice(1);
-  if (PAGES[start]) setTimeout(() => open(start, { instant: true, push: false }), 60);
+  let back = null;
+  if (document.body.classList.contains('home')) { // only the table reads it: a case page has to leave it for the way back
+    try { back = sessionStorage.getItem('caseBack'); sessionStorage.removeItem('caseBack'); } catch (e) {}
+  }
+  const own = ALL_CARDS.find((x) => x.id === start && x.page);
+  if (own && back !== start) location.replace(pageHref(own.page) + location.search);
+  else if (own) setTimeout(() => { open(start, { instant: true, push: false }); setTimeout(() => close(), 120); }, 60);
+  else if (PAGES[start]) setTimeout(() => open(start, { instant: true, push: false }), 60);
+  // back button and the browser kept this page in memory: the card is still open, put it back
+  window.addEventListener('pageshow', (e) => {
+    if (!e.persisted || !current) return;
+    try { sessionStorage.removeItem('caseBack'); } catch (err) {}
+    busy = false;
+    setTimeout(() => close(), 60);
+  });
+}
+
+// ---------- a case's own page (15 Dec): kijken-bij.html and nieuwe-kantine.html ----------
+// The same open card, but as a page you can share, bookmark and find. The cross puts it back on the table.
+function casePage() {
+  const main = $('main.case');
+  if (!main) return;
+  const id = main.dataset.case;
+  const c = ALL_CARDS.find((x) => x.id === id), p = PAGES[id];
+  if (!c || !p) return;
+  const art = document.createElement('article');
+  main.appendChild(art);
+  const draw = () => {
+    const parts = panelParts(c, p, id, true);
+    art.className = parts.cls + ' as-page';
+    art.innerHTML = parts.html;
+    const x = $('.op-close', art);
+    x.setAttribute('aria-label', t('back.table', 'Back to the table'));
+    x.addEventListener('click', back);
+  };
+  // came from the table: go back in history, so home finds its open card and folds it up
+  function back() {
+    let ref = null;
+    try { ref = new URL(document.referrer); } catch (e) {}
+    const last = ref ? (ref.pathname.endsWith('/') ? '/' : ref.pathname.split('/').pop()) : '';
+    const fromTable = ref && ref.origin === location.origin && pageOf(last) === 'home';
+    try { sessionStorage.setItem('caseBack', id); } catch (e) {}
+    if (fromTable && history.length > 1) history.back();
+    else location.href = pageHref('home') + (LANG === 'nl' ? '?lang=nl' : '') + '#' + id;
+  }
+  draw();
+  langHooks.push(draw);
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') back(); });
+
+  // arriving from the table: the card was at the top of the screen, it settles onto the page under the header
+  let ref = null;
+  try { ref = new URL(document.referrer); } catch (e) {}
+  if (!REDUCED && ref && ref.origin === location.origin && !ref.pathname.includes(c.page)) {
+    const fromTop = innerWidth < 900 ? 10 : 24;
+    const dy = fromTop - (art.getBoundingClientRect().top + window.scrollY);
+    if (dy < 0) art.animate([{ transform: `translateY(${dy}px)` }, { transform: 'none' }], { duration: 450, easing: 'cubic-bezier(.2,.7,.2,1)' });
+  }
 }
 
 function selections() {
@@ -1401,20 +1482,22 @@ const WEB = /^https?:$/.test(location.protocol) && !/^(localhost|127\.0\.0\.1|\[
 function pageOf(h) {
   const p = (h || '').split(/[?#]/)[0];
   if (p === '/' || p === 'index.html' || p === './') return 'home';
-  if (p === '/about' || p === 'about.html') return 'about';
-  return null;
+  const m = p.match(/^\/?(about|kijken-bij|nieuwe-kantine)(\.html)?$/);
+  return m ? m[1] : null;
 }
+// a page's address: clean online (/kijken-bij), a file locally (kijken-bij.html)
+const pageHref = (to) => (to === 'home' ? (WEB ? '/' : 'index.html') : (WEB ? '/' + to : to + '.html'));
 function localLinks() {
   if (WEB) return;
   $$('a[href]').forEach((a) => {
     const h = a.getAttribute('href');
     const to = pageOf(h);
-    if (to) a.setAttribute('href', (to === 'home' ? 'index.html' : 'about.html') + h.replace(/^[^?#]*/, ''));
+    if (to) a.setAttribute('href', pageHref(to) + h.replace(/^[^?#]*/, ''));
   });
 }
 function tidyAddress() {
   if (!WEB) return;
-  const p = location.pathname.replace(/\/index\.html$/, '/').replace(/\/about\.html$/, '/about');
+  const p = location.pathname.replace(/\/index\.html$/, '/').replace(/\/(about|kijken-bij|nieuwe-kantine)\.html$/, '/$1');
   if (p === location.pathname) return;
   try { history.replaceState(history.state, '', p + location.search + location.hash); } catch (e) {}
 }
@@ -1435,6 +1518,7 @@ document.addEventListener('DOMContentLoaded', () => {
   table();
   deck();
   openCards();
+  casePage();
   transitions();
   arrive();
   piano();
