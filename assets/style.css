@@ -662,12 +662,12 @@ svg.route { display: block; width: 100%; height: auto; font-family: 'Inter Tight
 .open-cue svg { width: 14px; height: 14px; }
 .slot:hover .open-cue, .deck .card:hover .open-cue { opacity: 1; background: color-mix(in srgb, currentColor 15%, transparent); }
 
-/* mobile: the dock sits at the same height on every page (14 Dec, Dennis: it jumped 96px between Home and About).
-   Home keeps it in the flow with 96px under it for Safari's toolbar, so About lifts its fixed dock by the same amount. */
+/* mobile, pages other than Home: a fixed dock just above the bottom of the viewport.
+   15 Dec: the 96px lift from 14 Dec came on top of what iOS 26 Safari already does (its viewport ends at the toolbar),
+   so on About the dock floated in the middle of the text. No lift any more; only the dock, no background behind it. */
 @media (max-width: 899px) {
-  /* only the dock is lifted, not the background: the text stays readable underneath it (14 Dec, round 2) */
-  body:not(.home) .bar { bottom: calc(96px + max(16px, env(safe-area-inset-bottom))); padding-top: 8px; padding-bottom: 0; background: none; }
-  body:not(.home) { padding-bottom: 200px; }
+  body:not(.home) .bar { bottom: max(16px, env(safe-area-inset-bottom)); padding-top: 8px; padding-bottom: 0; background: none; }
+  body:not(.home) { padding-bottom: 120px; }
 }
 
 /* ---------- a case's own page (15 Dec): the open card, but as a page you can share and find ----------
